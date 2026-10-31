@@ -14,6 +14,8 @@
   --sans:"IBM Plex Sans JP",system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
+/* display を持つ要素にも hidden 属性を効かせる */
+[hidden]{display:none!important}
 html,body{background:var(--paper);color:var(--ink);font-family:var(--sans)}
 button{font-family:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--teal);outline-offset:2px}
@@ -106,8 +108,8 @@ main{max-width:940px;margin:0 auto;padding:20px 20px 60px}
 .rowsHead .legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
 .zoomwrap{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--sub);font-family:var(--mono)}
 .zoomwrap input{accent-color:var(--teal);width:96px}
-#rows{overflow-x:auto;padding:0 16px 16px}
-#rowsInner{width:100%}
+#rows,#tpRows{overflow-x:auto;padding:0 16px 16px}
+#rowsInner,#tpRowsInner{width:100%}
 .wrow{padding:9px 0;border-top:1px solid #EFF2EF}
 .wh{display:flex;align-items:baseline;gap:9px;margin-bottom:5px;flex-wrap:wrap}
 .wn{font-family:var(--mono);font-size:10.5px;color:#fff;background:var(--sub);border-radius:3px;padding:1px 5px}
@@ -192,6 +194,48 @@ td.empty{color:var(--sub);font-size:12.5px;text-align:center;padding:14px}
 .wltablewrap td.w{font-weight:500}
 .wltablewrap td.mono{font-family:var(--mono);color:var(--sub)}
 
+/* ツリー練習 */
+.tsetup{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;padding:14px 16px;margin-bottom:12px}
+.tfield{display:flex;flex-direction:column;gap:4px}
+.tfield label{font-size:11px;color:var(--sub);letter-spacing:.08em}
+#tInput{width:100%;min-height:58px;resize:vertical;border:1px solid var(--line);border-radius:7px;padding:8px 11px;font-size:14px;font-family:var(--sans);line-height:1.7;background:var(--card);color:var(--ink)}
+#tKpm{width:92px;border:1px solid var(--line);border-radius:7px;padding:7px 10px;font-size:14px;font-family:var(--mono);background:var(--card);color:var(--ink)}
+#tInput:focus,#tKpm:focus{outline:2px solid var(--teal);outline-offset:-1px}
+#tBuild{background:var(--teal);color:#fff;border:none;border-radius:7px;padding:9px 20px;font-size:13.5px;font-weight:500}
+.tghost{border:1px solid var(--line);background:var(--card);border-radius:7px;padding:8px 15px;font-size:13px;color:var(--sub)}
+.tghost:hover{border-color:var(--teal);color:var(--teal)}
+.tgoal{font-size:12px;color:var(--sub);font-family:var(--mono)}
+.tgoal b{color:var(--teal);font-size:15px;font-weight:600}
+.thint{width:100%;font-size:11.5px;color:var(--sub);line-height:1.7}
+
+.theadrow{display:flex;align-items:baseline;gap:12px;padding:13px 16px 2px}
+.theadrow h3{font-size:13px;letter-spacing:.04em}
+.theadrow .tprog{margin-left:auto;font-family:var(--mono);font-size:11.5px;color:var(--sub)}
+.theadrow .tprog b{color:var(--teal);font-size:14px}
+#treeWrap{padding-bottom:16px;overflow-x:auto}
+.tlevelRow{display:flex;align-items:stretch;gap:9px;padding:0 16px;margin-top:8px}
+.tlev{flex:0 0 42px;font-family:var(--mono);font-size:10px;color:var(--sub);letter-spacing:.04em;padding-top:9px}
+.tlevel{flex:1;display:grid;gap:6px;min-width:0}
+.tnode{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;min-width:0;
+  border:1.5px solid var(--line);background:var(--card);border-radius:9px;padding:7px 9px;transition:border-color .12s,background .12s}
+.tnode:hover{border-color:var(--teal)}
+.tnode .tt{font-size:12.5px;line-height:1.45;color:var(--ink);overflow-wrap:anywhere}
+.tnode .tm{font-family:var(--mono);font-size:10px;color:#9AA69E}
+.tnode.cleared{background:#EAF7F3;border-color:var(--teal)}
+.tnode.cleared .tm{color:var(--teal);font-weight:600}
+.tnode.cleared .tt::after{content:"✓";color:var(--teal);font-weight:700;margin-left:5px}
+.tempty{font-size:12.5px;color:var(--sub);padding:20px 16px;line-height:1.8}
+
+.tphead{display:flex;align-items:center;gap:12px;margin-bottom:11px;flex-wrap:wrap}
+.tphead h2{font-size:16px;letter-spacing:.04em}
+.tphead .sub{font-size:11.5px;color:var(--sub);font-family:var(--mono)}
+#tpAgain{margin-left:auto;background:var(--teal);color:#fff;border:none;border-radius:7px;padding:9px 20px;font-size:13.5px;font-weight:500}
+#tstage{padding:20px 26px 18px;transition:border-color .12s}
+#tstage.miss{border-color:var(--red);animation:shake .14s}
+@media (prefers-reduced-motion:reduce){#tstage.miss{animation:none}}
+#tpFill{height:100%;background:var(--teal);width:0;transition:width .18s}
+.okv{color:var(--teal)!important;font-weight:600}
+
 #toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:12.5px;padding:9px 18px;border-radius:20px;z-index:9}
 
 @media (max-width:760px){
@@ -205,6 +249,11 @@ td.empty{color:var(--sub);font-size:12.5px;text-align:center;padding:14px}
   .guide{font-size:21px}
   .wr{display:none}
   .lenwrap{margin-left:0}
+  .tlev{display:none}
+  .tlevelRow{padding:0 10px}
+  .tnode{padding:6px 7px}
+  .tnode .tt{font-size:11px}
+  .tnode .tm{font-size:9px}
 }
 </style>
 </head>
@@ -213,6 +262,7 @@ td.empty{color:var(--sub);font-size:12.5px;text-align:center;padding:14px}
   <div class="brand"><span class="mark">打鍵ラボ</span></div>
   <nav>
     <button id="tabPlay" class="sel">練習</button>
+    <button id="tabTree">ツリー練習</button>
     <button id="tabAnalysis">分析</button>
     <button id="tabWords">ワード一覧</button>
   </nav>
@@ -376,6 +426,89 @@ td.empty{color:var(--sub);font-size:12.5px;text-align:center;padding:14px}
     </table>
   </div>
   <p class="anote" style="margin-top:10px">このアプリに収録されているワード（短語・長文・英単語・英文）の一覧。ファイルから読み込んだワードはここには含まれない。</p>
+</section>
+
+<section id="viewTree" hidden>
+  <div class="methodbar" id="treeMethodBar">
+    <span class="mlab">入力方式</span>
+    <button class="tmbtn sel" data-method="romaji">ローマ字入力</button>
+    <button class="tmbtn" data-method="kana">かな入力</button>
+    <span class="aother">記録は方式ごとに分けて保存する。</span>
+  </div>
+
+  <div class="card tsetup" id="treeSetup">
+    <div class="tfield" style="flex:1;min-width:300px">
+      <label for="tInput">課題文（「｜」で区切る）</label>
+      <textarea id="tInput" spellcheck="false" placeholder="うさぎ｜おいし｜かの｜やま｜こぶな｜つりし｜かの｜かわ"></textarea>
+    </div>
+    <div class="tfield">
+      <label for="tKpm">目標 kpm</label>
+      <input type="number" id="tKpm" min="30" max="2000" step="10" value="400">
+    </div>
+    <button id="tBuild">ツリーを作成</button>
+    <span class="tgoal" id="tGoal"></span>
+    <span class="thint">区切りを2つ（余りが出る場合は3つ）ずつ合成して段を深くし、最深段で文章全体を打つ。各ボックスには最高kpmを表示し、目標を達成すると色が変わる。</span>
+  </div>
+
+  <div class="card" id="treeCard">
+    <div class="theadrow">
+      <h3>課題ツリー</h3>
+      <span class="sub" style="font-size:11.5px;color:var(--sub)">ボックスをクリックすると、その区切りだけを練習できる</span>
+      <span class="tprog" id="tProg"></span>
+    </div>
+    <div id="treeWrap"></div>
+  </div>
+
+  <section id="treePlayView" hidden>
+    <div class="tphead">
+      <button class="tghost" id="tBack">← ツリーに戻る</button>
+      <h2 id="tpTitle">課題</h2>
+      <span class="sub" id="tpSub"></span>
+    </div>
+    <div class="card" id="tstage">
+      <div class="pgtop">
+        <span class="pgcount">目標 <b id="tpGoalKpm">400</b> kpm</span>
+        <span class="pgstat">IKI<span id="tpGoalIki">–</span></span>
+        <span class="pgstat" style="margin-left:18px">自己ベスト<span id="tpBest">–</span></span>
+        <span class="pgstat" style="margin-left:18px">現在<span id="tpLive">–</span></span>
+      </div>
+      <div class="pgbar"><div id="tpFill"></div></div>
+      <div class="kana" id="tpKana"></div>
+      <div class="guide" id="tpGuide"></div>
+      <div class="hint">Esc: この試行をやり直す　／　Enter: 打ち終えたあと次の試行へ</div>
+    </div>
+
+    <div id="tpResult" hidden style="margin-top:14px">
+      <div class="rhead">
+        <h2>試行結果</h2>
+        <span class="sub" id="tpVerdict"></span>
+        <button id="tpAgain">もう一度（Enter）</button>
+      </div>
+      <div class="card rhero">
+        <span class="lab">速度</span>
+        <div class="rheroRow"><b id="tpKpm">–</b><span class="s" id="tpKps"></span></div>
+      </div>
+      <div class="rcards">
+        <div class="card rcard rollc"><span class="lab">ロールオーバー率</span><b id="tpRoll">–</b><span class="s" id="tpRollBand"></span></div>
+        <div class="card rcard"><span class="lab">正確率</span><b id="tpAcc">–</b><span class="s" id="tpMiss"></span></div>
+        <div class="card rcard"><span class="lab">平均キー押下時間</span><b id="tpHold">–</b><span class="s">ms</span></div>
+        <div class="card rcard"><span class="lab">打鍵時間</span><b id="tpTime">–</b><span class="s">最初〜最後の打鍵</span></div>
+      </div>
+      <div class="card">
+        <div class="rowsHead">
+          <h3>打鍵タイムライン</h3>
+          <div class="legend">
+            <span><i style="background:var(--teal-br)"></i>重複打鍵</span>
+            <span><i style="background:#8A968F"></i>単独打鍵</span>
+            <span><i style="background:var(--amber)"></i>ブランク &gt;250ms</span>
+            <span><i style="background:var(--red)"></i>ミス</span>
+          </div>
+          <span class="zoomwrap">拡大 <input type="range" id="tpZoom" min="1" max="6" step="0.5" value="1"> <span id="tpZoomV">1.0×</span></span>
+        </div>
+        <div id="tpRows"><div id="tpRowsInner"></div></div>
+      </div>
+    </div>
+  </section>
 </section>
 
 <div id="toast" hidden></div>
@@ -1284,6 +1417,7 @@ let prevT = 0, prevCode = '', consecErr = 0;
 const physDown = new Map();
 const keyCache = new Map();
 let screen = 'play';
+let activeTab = 'play';     // play | tree | analysis | words
 let imported = null; // { kind, words|parts, filename, warnings }
 const fallbackNoticeShown = new Set(); // 読み込みワード非対応の通知を出した入力方式（方式ごとに1度だけ）
 
@@ -1344,8 +1478,9 @@ async function resetStats(){
 // ---- ワード選択 ----
 // 現在の入力方式で実際に打鍵する文字列。英語入力は e、それ以外は かな読み k。
 function targetOf(w){ return (method === 'english' ? w.e : w.k) || null; }
-function makeMatcher(target){
-  return method === 'english' ? new EnglishMatcher(target) : new MixedMatcher(target, method);
+function makeMatcher(target, m){
+  const meth = m || method;
+  return meth === 'english' ? new EnglishMatcher(target) : new MixedMatcher(target, meth);
 }
 function builtinPool(){
   if (method === 'english'){
@@ -1438,7 +1573,7 @@ function startSet(){
   screen = 'play';
   $('viewResult').hidden = true;
   $('viewPlay').hidden = false;
-  $('aboutBox').hidden = false;
+  syncAbout();
   updateModeNote();
   nextWord();
   updateProgress();
@@ -1474,29 +1609,36 @@ function updateProgress(){
 }
 
 // ---- 描画（プレイ中） ----
+// matcher の進捗を 表記／進捗／ガイド の3要素へ描く。練習タブとツリータブで共用する。
+// ids.disp は省略可（ツリー練習では打鍵対象そのものが読みなので表記行を出さない）。
+function paintStage(ids, m, dispText, meth){
+  const en = meth === 'english';
+  if (ids.disp){
+    $(ids.disp).textContent = dispText;
+    $(ids.disp).className = 'disp' + (en ? ' en' : '');
+  }
+  let html = '';
+  for (let i = 0; i < m.units.length; i++){
+    const cls = i < m.ui ? 'u done' : i === m.ui ? 'u cur' : 'u';
+    html += `<span class="${cls}">${esc(m.units[i])}</span>`;
+  }
+  $(ids.kana).innerHTML = html;
+  $(ids.kana).className = 'kana' + (en ? ' en' : '');
+  const g = $(ids.guide);
+  if (meth === 'kana' || en){
+    g.hidden = true;
+    g.innerHTML = '';
+  } else {
+    g.hidden = false;
+    const gp = m.guideParts();
+    const one = (p, cls) => `<span class="${cls}${p.sh ? ' sh' : ''}">${esc(p.l)}</span>`;
+    g.innerHTML = gp.done.map(p => one(p, 'g-done')).join('') + gp.rest.map(p => one(p, 'g-rest')).join('');
+    g.className = 'guide';
+  }
+}
 function renderWord(){
   if (!matcher) return;
-  const en = method === 'english';
-  $('disp').textContent = cur ? cur.disp : (curWord.d || '');
-  $('disp').className = 'disp' + (en ? ' en' : '');
-  let html = '';
-  for (let i = 0; i < matcher.units.length; i++){
-    const cls = i < matcher.ui ? 'u done' : i === matcher.ui ? 'u cur' : 'u';
-    html += `<span class="${cls}">${esc(matcher.units[i])}</span>`;
-  }
-  $('kana').innerHTML = html;
-  $('kana').className = 'kana' + (en ? ' en' : '');
-  if (method === 'kana' || en){
-    $('guide').hidden = true;
-    $('guide').innerHTML = '';
-  } else {
-    $('guide').hidden = false;
-    const g = matcher.guideParts();
-    const one = (p, cls) => `<span class="${cls}${p.sh ? ' sh' : ''}">${esc(p.l)}</span>`;
-    $('guide').innerHTML =
-      g.done.map(p => one(p, 'g-done')).join('') + g.rest.map(p => one(p, 'g-rest')).join('');
-    $('guide').className = 'guide';
-  }
+  paintStage({ disp:'disp', kana:'kana', guide:'guide' }, matcher, cur ? cur.disp : (curWord.d || ''), method);
 }
 
 // ---- 打鍵処理 ----
@@ -1511,14 +1653,20 @@ function isEnglishKey(e){
   return e.key.length === 1 && e.key >= ' ' && e.key <= '~' && !e.ctrlKey && !e.metaKey && !e.altKey;
 }
 window.addEventListener('keydown', e => {
+  // 入力欄にフォーカスがあるときは打鍵として拾わない（検索欄・課題文の入力を妨げない）
+  const tg = e.target;
+  if (tg && (tg.tagName === 'INPUT' || tg.tagName === 'TEXTAREA' || tg.isContentEditable)) return;
+  if (activeTab === 'tree'){ treeKey(e); return; }
+  if (activeTab !== 'play') return;
+
   if (e.key === 'Escape'){
-    if (screen === 'play' && !$('viewPlay').hidden) abortSet();
+    if (screen === 'play') abortSet();
     return;
   }
   if (screen === 'result' && (e.key === 'Enter' || e.key === ' ')){
     e.preventDefault(); startSet(); return;
   }
-  if (!$('viewAnalysis').hidden || screen !== 'play') return;
+  if (screen !== 'play') return;
 
   const kana = method === 'kana';
   // 読みに英語の語句が混じっている場合、その区間（リテラル扱い）はスペース・大文字なども
@@ -1564,13 +1712,14 @@ window.addEventListener('keyup', e => {
   const t = performance.now();
   const code = e.code || e.key;
   physDown.delete(code);
-  if (!cur) return;
-  for (let i = cur.keys.length - 1; i >= 0; i--){
-    if (cur.keys[i].code === code && cur.keys[i].t1 === null){ cur.keys[i].t1 = t; break; }
+  const rec = activeTab === 'tree' ? tCur : cur;
+  if (!rec) return;
+  for (let i = rec.keys.length - 1; i >= 0; i--){
+    if (rec.keys[i].code === code && rec.keys[i].t1 === null){ rec.keys[i].t1 = t; break; }
   }
 });
-function flashMiss(){
-  const el = $('stage');
+function flashMiss(el){
+  el = el || $('stage');
   el.classList.remove('miss'); void el.offsetWidth; el.classList.add('miss');
 }
 function updateLive(){
@@ -1628,7 +1777,7 @@ function showResult(){
   screen = 'result';
   $('viewPlay').hidden = true;
   $('viewResult').hidden = false;
-  $('aboutBox').hidden = true;
+  syncAbout();
 
   const strokes = setWords.reduce((a,w) => a + w.keys.length - 1, 0);
   const keysAll = setWords.reduce((a,w) => a + w.keys.length, 0);
@@ -1679,11 +1828,11 @@ function rollBand(r){
   return '高重複域';
 }
 
-function renderRows(){
-  const zoom = parseFloat($('zoom').value);
-  const maxDur = Math.max(...setWords.map(w => w.dur), 1);
+// words: 打鍵記録の配列 / innerEl: 描画先 / zoom: 横倍率。練習タブとツリータブで共用する。
+function renderTimeline(words, innerEl, zoom){
+  const maxDur = Math.max(...words.map(w => w.dur), 1);
   let html = '';
-  setWords.forEach((w, idx) => {
+  words.forEach((w, idx) => {
     const laneEnd = [];
     const lanes = w.keys.map(k => {
       let li = laneEnd.findIndex(e => e <= k.t0);
@@ -1728,8 +1877,11 @@ function renderRows(){
       <div class="band" style="height:${nLane * 17 + 8}px">${bars}</div>
     </div>`;
   });
-  $('rowsInner').innerHTML = html;
-  $('rowsInner').style.width = (zoom * 100) + '%';
+  innerEl.innerHTML = html;
+  innerEl.style.width = (zoom * 100) + '%';
+}
+function renderRows(){
+  renderTimeline(setWords, $('rowsInner'), parseFloat($('zoom').value));
 }
 $('zoom').addEventListener('input', () => {
   $('zoomV').textContent = parseFloat($('zoom').value).toFixed(1) + '×';
@@ -1856,18 +2008,26 @@ if (typeof window !== 'undefined') window.__importWordText = applyImport;
 
 // ---- タブ ----
 $('tabPlay').addEventListener('click', () => switchTab('play'));
+$('tabTree').addEventListener('click', () => switchTab('tree'));
 $('tabAnalysis').addEventListener('click', () => { aMethod = method; syncAMethodBtns(); switchTab('analysis'); });
 $('tabWords').addEventListener('click', () => switchTab('words'));
 function switchTab(tab){
+  activeTab = tab;
   $('playWrap').hidden = tab !== 'play';
+  $('viewTree').hidden = tab !== 'tree';
   $('viewAnalysis').hidden = tab !== 'analysis';
   $('viewWords').hidden = tab !== 'words';
   $('tabPlay').classList.toggle('sel', tab === 'play');
+  $('tabTree').classList.toggle('sel', tab === 'tree');
   $('tabAnalysis').classList.toggle('sel', tab === 'analysis');
   $('tabWords').classList.toggle('sel', tab === 'words');
-  $('aboutBox').hidden = (tab === 'play' && screen === 'result');
+  syncAbout();
   if (tab === 'analysis') renderAnalysis();
   if (tab === 'words') renderWordList();
+}
+// 情報量の多い画面（リザルト／ツリー練習中）では説明ボックスを隠す
+function syncAbout(){
+  $('aboutBox').hidden = (activeTab === 'play' && screen === 'result') || (activeTab === 'tree' && tNode !== null);
 }
 function syncAMethodBtns(){
   document.querySelectorAll('.ambtn').forEach(b => b.classList.toggle('sel', b.dataset.method === aMethod));
@@ -2007,11 +2167,325 @@ document.querySelectorAll('.wlchip').forEach(b => {
   });
 });
 
+// ===== ツリー練習 =====
+// 「｜」区切りの課題文から、前の段を2つ（端数が出る段だけ3つ）ずつ合成した多段ツリーを作る。
+// 最浅段は各区切り、最深段は文章全体。ノードごとに最高kpmを持ち、目標kpmを超えたら達成扱い。
+const TREE_KEY = 'dakenlab-tree-v1';
+const TREE_METHODS = ['romaji', 'kana'];
+
+let treeMethod = 'romaji';
+let treeText = '';                      // 正規化済みの課題文（「｜」区切り）
+let treeTargetKpm = 400;
+let treeLevels = [];                    // [浅い段, …, 最深段]
+let treeBest = { romaji:{}, kana:{} };  // 方式 → nodeId → 最高kpm
+let tNode = null;                       // プレイ中のノード（null＝ツリー表示中）
+let tMatcher = null, tCur = null, tLast = null;
+let tPrevT = 0, tPrevCode = '';
+
+const treeBestMap = () => treeBest[treeMethod] || (treeBest[treeMethod] = {});
+const treeTargetIki = () => (treeTargetKpm > 0 ? 60000 / treeTargetKpm : 0);
+
+// ---- ツリー構築 ----
+function parseSegments(text){
+  // 片仮名は平仮名に寄せる（打鍵対象を統一するため）
+  return kataToHira(String(text)).split(/[｜|]/).map(s => s.trim()).filter(s => s.length);
+}
+// 直前の段を2つずつ束ねる。端数が出るときは最後の束だけ3つにする。
+function groupPairs(prev){
+  const out = [];
+  for (let i = 0; i < prev.length; ){
+    const take = (prev.length - i === 3) ? 3 : 2;
+    out.push(prev.slice(i, i + take));
+    i += take;
+  }
+  return out;
+}
+function buildTree(segs){
+  if (!segs.length) return [];
+  const levels = [segs.map((s, i) => ({ text: s, leaf: i, span: 1 }))];
+  while (levels[levels.length - 1].length > 1){
+    levels.push(groupPairs(levels[levels.length - 1]).map(g => ({
+      text: g.map(n => n.text).join(''),
+      leaf: g[0].leaf,                              // 最浅段での開始位置（描画の列位置）
+      span: g.reduce((a, n) => a + n.span, 0),      // 配下の区切り数（描画の列幅）
+    })));
+  }
+  levels.forEach((lv, li) => lv.forEach((n, ni) => { n.level = li; n.index = ni; n.id = `L${li}-${ni}`; }));
+  return levels;
+}
+// 打鍵対象にできない文字（漢字など）を拾う
+function untypableChars(segs){
+  const bad = new Set();
+  for (const s of segs) for (const ch of s){
+    if (HIRAGANA_RE.test(ch)) continue;
+    const c = normalizeLiteral(ch).codePointAt(0);
+    if (c >= 0x20 && c <= 0x7e) continue;
+    bad.add(ch);
+  }
+  return [...bad];
+}
+function findNode(id){
+  for (const lv of treeLevels) for (const n of lv) if (n.id === id) return n;
+  return null;
+}
+
+// ---- ツリー描画 ----
+function updateTreeGoal(){
+  $('tGoal').innerHTML = `目標 <b>${treeTargetKpm}</b> kpm ＝ 1打あたり <b>${treeTargetIki().toFixed(1)}</b> ms`;
+}
+function renderTree(){
+  const wrap = $('treeWrap');
+  if (!treeLevels.length){
+    wrap.innerHTML = '<p class="tempty">課題文を「｜」で区切って入力し、「ツリーを作成」を押す。<br>例： うさぎ｜おいし｜かの｜やま｜こぶな｜つりし｜かの｜かわ</p>';
+    $('tProg').textContent = '';
+    return;
+  }
+  const leaves = treeLevels[0].length;
+  const best = treeBestMap();
+  const all = treeLevels.reduce((a, lv) => a.concat(lv), []);
+  const done = all.filter(n => best[n.id] != null && best[n.id] >= treeTargetKpm).length;
+  $('tProg').innerHTML = `達成 <b>${done}</b> / ${all.length}`;
+  wrap.innerHTML = treeLevels.map((lv, li) => {
+    const cells = lv.map(n => {
+      const b = best[n.id];
+      const cleared = b != null && b >= treeTargetKpm;
+      return `<button class="tnode${cleared ? ' cleared' : ''}" data-id="${n.id}" title="${esc(n.text)}" style="grid-column:${n.leaf + 1} / span ${n.span}"><span class="tt">${esc(n.text)}</span><span class="tm">${b != null ? Math.round(b) + ' kpm' : '記録なし'}</span></button>`;
+    }).join('');
+    return `<div class="tlevelRow"><span class="tlev">第${li + 1}段</span><div class="tlevel" style="grid-template-columns:repeat(${leaves},minmax(0,1fr))">${cells}</div></div>`;
+  }).join('');
+}
+function applyTreeInput(){
+  const segs = parseSegments($('tInput').value);
+  if (!segs.length){ toast('課題文が空。「｜」で区切ったひらがなを入力してほしい'); return; }
+  const joined = segs.join('｜');
+  if (joined !== treeText){
+    const hadRecord = TREE_METHODS.some(m => Object.keys(treeBest[m] || {}).length);
+    treeText = joined;
+    treeBest = { romaji:{}, kana:{} };
+    if (hadRecord) toast('課題文が変わったため、各ボックスの記録をリセットした');
+  }
+  treeLevels = buildTree(segs);
+  const bad = untypableChars(segs);
+  if (bad.length) toast(`打鍵できない文字が含まれる: ${bad.slice(0, 6).join(' ')}（ひらがな・記号で入力してほしい）`);
+  renderTree();
+  saveTree();
+}
+
+// ---- ツリー：プレイ ----
+function treeOpen(id){
+  const n = findNode(id);
+  if (!n) return;
+  tNode = n;
+  $('treeSetup').hidden = true;
+  $('treeCard').hidden = true;
+  $('treePlayView').hidden = false;
+  $('tpTitle').textContent = `第${n.level + 1}段 ${n.index + 1} / ${treeLevels[n.level].length}`;
+  $('tpResult').hidden = true;
+  syncTreeGoalFields();
+  syncAbout();
+  treeRetry();
+}
+function treeBack(){
+  tNode = null; tMatcher = null; tCur = null;
+  $('treePlayView').hidden = true;
+  $('treeSetup').hidden = false;
+  $('treeCard').hidden = false;
+  syncAbout();
+  renderTree();
+}
+function syncTreeGoalFields(){
+  $('tpGoalKpm').textContent = treeTargetKpm;
+  $('tpGoalIki').textContent = treeTargetIki().toFixed(1) + 'ms';
+  if (tNode) $('tpSub').textContent = `${METHOD_LABEL[treeMethod]}／${tNode.text.length}文字`;
+}
+function treeRetry(){
+  if (!tNode) return;
+  tMatcher = makeMatcher(tNode.text, treeMethod);
+  tCur = { disp: tNode.text, kana: tNode.text, method: treeMethod, keys: [], misses: [], missBig: [], start: 0 };
+  tPrevT = 0; tPrevCode = '';
+  const b = treeBestMap()[tNode.id];
+  $('tpBest').textContent = b != null ? Math.round(b) : '–';
+  $('tpLive').textContent = '–';
+  treePaint();
+}
+function treePaint(){
+  if (!tMatcher) return;
+  paintStage({ kana:'tpKana', guide:'tpGuide' }, tMatcher, '', treeMethod);
+  // 打ち終わるとガイドは空になるので、実際に打った列を残して見せる
+  if (tMatcher.done() && treeMethod !== 'kana' && tCur && tCur.keys.length){
+    const g = $('tpGuide');
+    g.hidden = false;
+    g.innerHTML = tCur.keys.map(k => `<span class="g-done">${esc(k.k)}</span>`).join('');
+  }
+  $('tpFill').style.width = (tMatcher.ui / Math.max(tMatcher.units.length, 1) * 100) + '%';
+}
+function treeLive(){
+  if (!tCur || tCur.keys.length < 2 || (tMatcher && tMatcher.done())) return;
+  const ikis = tCur.keys.filter(k => k.iki !== null).slice(-16).map(k => k.iki);
+  const mean = ikis.reduce((a, b) => a + b, 0) / ikis.length;
+  $('tpLive').textContent = Math.round(60000 / mean);
+}
+function treeKey(e){
+  if (!tNode) return;
+  if (e.key === 'Escape'){ e.preventDefault(); $('tpResult').hidden = true; treeRetry(); return; }
+  const finished = !tMatcher || tMatcher.done();
+  if (e.key === 'Enter'){
+    if (finished){ e.preventDefault(); $('tpResult').hidden = true; treeRetry(); }
+    return;
+  }
+  if (finished) return;
+
+  const kana = treeMethod === 'kana';
+  const expectingLiteral = !!(tMatcher.expectedIsLit && tMatcher.expectedIsLit());
+  const accepts = expectingLiteral ? isEnglishKey : kana ? isKanaKey : isRomajiKey;
+  if (!accepts(e)) return;
+  e.preventDefault();
+  if (e.repeat) return;
+
+  const t = performance.now();
+  const code = e.code || e.key;
+  const heldPrev = tPrevCode && physDown.has(tPrevCode);
+  physDown.set(code, t);
+
+  const r = tMatcher.accept({ key: e.key, code: e.code, shift: e.shiftKey });
+  if (r.ok){
+    const first = tCur.keys.length === 0;
+    if (first) tCur.start = t;
+    tCur.keys.push({ k: r.label, a: analysisLabel(r.label, treeMethod), code, t0: t, t1: null,
+      roll: first ? false : !!heldPrev, iki: first ? null : t - tPrevT, lit: !!r.lit });
+    tPrevT = t; tPrevCode = code;
+    if (tMatcher.done()) treeFinish(t); else treePaint();
+  } else {
+    tCur.misses.push({ t, k: labelForEvent(e, kana), expected: tMatcher.expected() });
+    flashMiss($('tstage'));
+  }
+  treeLive();
+}
+function treeFinish(t){
+  for (const k of tCur.keys) if (k.t1 === null) k.t1 = k.t0 + HOLD_FALLBACK;
+  tCur.end = t;
+  tCur.dur = t - tCur.start;
+  const strokes = tCur.keys.length - 1;
+  tCur.kps = tCur.dur > 0 ? strokes / (tCur.dur / 1000) : 0;
+  tCur.acc = tCur.keys.length / (tCur.keys.length + tCur.misses.length);
+  tCur.rollRate = strokes > 0 ? tCur.keys.filter(k => k.roll).length / strokes : 0;
+  tLast = tCur;
+  treePaint();
+
+  // 打鍵間隔が1つも取れない（1打鍵だけの）課題は速度を測れないので記録しない
+  const kpm = (strokes >= 1 && tCur.dur > 0) ? tCur.kps * 60 : null;
+  let isBest = false;
+  if (kpm !== null){
+    const best = treeBestMap();
+    isBest = best[tNode.id] == null || kpm > best[tNode.id];
+    if (isBest) best[tNode.id] = kpm;
+    $('tpBest').textContent = Math.round(best[tNode.id]);
+    saveTree();
+  }
+  showTreeResult(kpm, isBest);
+}
+function showTreeResult(kpm, isBest){
+  const w = tLast;
+  const ok = kpm !== null && kpm >= treeTargetKpm;
+  $('tpResult').hidden = false;
+  $('tpVerdict').textContent = kpm === null
+    ? '打鍵数が足りず速度を測れない'
+    : (ok ? '目標達成' : `目標まで あと ${Math.ceil(treeTargetKpm - kpm)} kpm`) + (isBest ? '／自己ベスト更新' : '');
+  $('tpVerdict').className = 'sub' + (ok ? ' okv' : '');
+  $('tpKpm').textContent = kpm === null ? '–' : Math.round(kpm);
+  $('tpKps').textContent = kpm === null ? '' : `${w.kps.toFixed(1)} 打/秒 ・ 平均IKI ${Math.round(60000 / kpm)}ms`;
+  $('tpRoll').textContent = Math.round(w.rollRate * 100) + '%';
+  $('tpRollBand').textContent = rollBand(w.rollRate);
+  $('tpAcc').textContent = (w.acc * 100).toFixed(1) + '%';
+  $('tpMiss').textContent = w.misses.length + ' 打';
+  const holdSum = w.keys.reduce((a, k) => a + (k.t1 - k.t0), 0);
+  $('tpHold').textContent = w.keys.length ? Math.round(holdSum / w.keys.length) : '–';
+  $('tpTime').textContent = (w.dur / 1000).toFixed(2) + '秒';
+  renderTimeline([w], $('tpRowsInner'), parseFloat($('tpZoom').value));
+}
+
+// ---- ツリー：保存 ----
+let treeSaveTimer = null;
+function saveTree(){
+  if (!storageOK) return;
+  clearTimeout(treeSaveTimer);
+  treeSaveTimer = setTimeout(async () => {
+    try {
+      await window.storage.set(TREE_KEY, JSON.stringify({
+        text: treeText, targetKpm: treeTargetKpm, method: treeMethod, best: treeBest,
+      }));
+    } catch(e){}
+  }, 400);
+}
+async function loadTree(){
+  if (!storageOK) return;
+  let r = null;
+  try { r = await window.storage.get(TREE_KEY); } catch(e){ r = null; }
+  if (!r || !r.value) return;
+  try {
+    const s = JSON.parse(r.value);
+    if (typeof s.text === 'string') treeText = s.text;
+    const k = Math.round(Number(s.targetKpm));
+    if (k > 0) treeTargetKpm = k;
+    if (TREE_METHODS.includes(s.method)) treeMethod = s.method;
+    for (const m of TREE_METHODS){
+      const b = s.best && s.best[m];
+      treeBest[m] = (b && typeof b === 'object') ? b : {};
+    }
+  } catch(e){}
+}
+
+// ---- ツリー：UI配線 ----
+function syncTreeMethodBtns(){
+  document.querySelectorAll('.tmbtn').forEach(b => b.classList.toggle('sel', b.dataset.method === treeMethod));
+}
+$('tBuild').addEventListener('click', applyTreeInput);
+$('tKpm').addEventListener('input', () => {
+  const v = Math.round(Number($('tKpm').value));
+  if (!(v > 0)) return;
+  treeTargetKpm = v;
+  updateTreeGoal();
+  syncTreeGoalFields();
+  if (treeLevels.length) renderTree();
+  saveTree();
+});
+$('treeWrap').addEventListener('click', e => {
+  const b = e.target.closest('.tnode');
+  if (b) treeOpen(b.dataset.id);
+});
+$('tBack').addEventListener('click', treeBack);
+$('tpAgain').addEventListener('click', () => { $('tpResult').hidden = true; treeRetry(); });
+$('tpZoom').addEventListener('input', () => {
+  $('tpZoomV').textContent = parseFloat($('tpZoom').value).toFixed(1) + '×';
+  if (tLast) renderTimeline([tLast], $('tpRowsInner'), parseFloat($('tpZoom').value));
+});
+document.querySelectorAll('.tmbtn').forEach(b => {
+  b.addEventListener('click', () => {
+    if (b.dataset.method === treeMethod) return;
+    treeMethod = b.dataset.method;
+    syncTreeMethodBtns();
+    syncTreeGoalFields();
+    saveTree();
+    if (tNode){ $('tpResult').hidden = true; treeRetry(); }
+    renderTree();
+  });
+});
+function initTree(){
+  $('tKpm').value = treeTargetKpm;
+  $('tInput').value = treeText;
+  syncTreeMethodBtns();
+  updateTreeGoal();
+  if (treeText) treeLevels = buildTree(parseSegments(treeText));
+  renderTree();
+}
+
 // ---- 起動 ----
 (async function init(){
   await loadStats();
+  await loadTree();
   syncAMethodBtns();
   syncLenLabels();
+  initTree();
   startSet();
 })();
 </script>
