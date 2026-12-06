@@ -152,7 +152,8 @@ iframe.mastodon-embed {
 /* Navigation Bar */
 .navbar {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    /* タイトルは必要な幅だけ取り、残りをメニューに渡す（項目が増えても折り返さない） */
+    grid-template-columns: auto 1fr;
     margin-top: 0.8rem;
 }
 
@@ -169,6 +170,10 @@ iframe.mastodon-embed {
     font-size: 1rem;
     margin-top: 0.3rem;
     text-align: right;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
 }
 
 .navbar__title > a, .navbar__menu > a {
@@ -178,6 +183,8 @@ iframe.mastodon-embed {
 
 .navbar__menu > a {
     margin: 0 10px;
+    /* 折り返すときも単語の途中では切らない */
+    white-space: nowrap;
 }
 
 .navbar__title > a:hover, .navbar__menu > a:hover, .navbar__menu > a:focus {
@@ -480,6 +487,7 @@ html.light {
 
     .navbar__menu {
         text-align: center;
+        justify-content: center;
     }
 
     .navbar__menu > a {
