@@ -4,14 +4,15 @@ interface Props {
     image: string;
     title: string;
     body: string;
+    alt?: string;
 }
 
-const { url, image, title, body } = Astro.props;
+const { url, image, title, body, alt = '' } = Astro.props;
 ---
 <li class="card">
     <a class="card__link" href={url}>
         <div class="center">
-            <img class="card__img" width="226" height="127" src={image} alt="ProjectImage">
+            <img class="card__img" width="226" height="127" src={image} alt={alt}>
         </div>
         <h3 class="card__title">
             {title}

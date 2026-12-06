@@ -2,8 +2,9 @@
 import Layout from '../layouts/Layout.astro';
 import Card from '../components/Card.astro';
 const pageTitle = "Posts";
+const description = "うぇるあめが書いた日記・感想・文章の一覧。週記と日記remix、プロセカストーリーの感想、読書や音楽についての記事など。";
 ---
-<Layout pageTitle={pageTitle}>
+<Layout pageTitle={pageTitle} description={description}>
     <h2>Pickup</h2>
     <ul role="list" class="link-card-grid">
         <Card
