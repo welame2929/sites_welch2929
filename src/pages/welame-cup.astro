@@ -1,0 +1,2503 @@
+---
+import Layout from '../layouts/Layout.astro';
+const pageTitle = "うぇるあめ杯 歴代ランカー";
+const description = "YouTube 配信で毎週行っている視聴者参加型タイピング大会「うぇるあめ杯」の、各回の上位 5 名の記録です。";
+
+// 各回の上位 5 名。新しい回が先頭。
+const results = [
+        {
+            "no": 76,
+            "date": "2026-12-05",
+            "base": "タイプウェルR/K",
+            "cat": "慣こと",
+            "ranks": [
+                {
+                    "name": "ゆたゆた",
+                    "score": "22.2"
+                },
+                {
+                    "name": "KAGEROU",
+                    "score": "30.423"
+                },
+                {
+                    "name": "スピードアキュレイト",
+                    "score": "31.183"
+                },
+                {
+                    "name": "unused_HAL",
+                    "score": "32.975"
+                },
+                {
+                    "name": "うぇるあめ",
+                    "score": "36.373"
+                }
+            ],
+            "unit": "秒",
+            "note": "参加者のべ9名"
+        },
+        {
+            "no": 75,
+            "date": "2026-11-21",
+            "base": "TypeRacer",
+            "cat": "英語",
+            "ranks": [
+                {
+                    "name": "ゆたゆた",
+                    "score": "162"
+                },
+                {
+                    "name": "how186wpm",
+                    "score": "152"
+                },
+                {
+                    "name": "KAGEROU",
+                    "score": "142"
+                },
+                {
+                    "name": "つべ",
+                    "score": "130"
+                },
+                {
+                    "name": "unused_HAL",
+                    "score": "118"
+                }
+            ],
+            "unit": "wpm",
+            "note": "参加者8名"
+        },
+        {
+            "no": 74,
+            "date": "2026-11-14",
+            "base": "Monkeytype",
+            "cat": "English 60s",
+            "ranks": [
+                {
+                    "name": "あんもと",
+                    "score": "174.77"
+                },
+                {
+                    "name": "ゆたゆた",
+                    "score": "174.2"
+                },
+                {
+                    "name": "unused_HAL",
+                    "score": "135.98"
+                },
+                {
+                    "name": "れんこん",
+                    "score": "128.4"
+                },
+                {
+                    "name": "うぇるあめ",
+                    "score": "117.36"
+                }
+            ],
+            "unit": "wpm",
+            "note": "参加者7名"
+        },
+        {
+            "no": 73,
+            "date": "2026-10-31",
+            "base": "打鍵トレーナー",
+            "cat": "高速タイピング",
+            "ranks": [
+                {
+                    "name": "KAGEROU",
+                    "score": "947"
+                },
+                {
+                    "name": "えっっ",
+                    "score": "910"
+                },
+                {
+                    "name": "スピードアキュレイト",
+                    "score": "876"
+                },
+                {
+                    "name": "unused_HAL",
+                    "score": "764"
+                },
+                {
+                    "name": "うぇるあめ",
+                    "score": "682"
+                }
+            ],
+            "unit": "打鍵",
+            "note": "参加者のべ11名"
+        },
+        {
+            "no": 72,
+            "date": "2026-10-24",
+            "base": "e-typing英語",
+            "cat": "あいづち",
+            "ranks": [
+                {
+                    "name": "えっっ",
+                    "score": "559"
+                },
+                {
+                    "name": "unused_HAL",
+                    "score": "555"
+                },
+                {
+                    "name": "KAGEROU",
+                    "score": "544"
+                },
+                {
+                    "name": "うぇるあめ",
+                    "score": "500"
+                },
+                {
+                    "name": "uaaaaaaaa",
+                    "score": "391"
+                }
+            ],
+            "unit": "pt",
+            "note": "参加者のべ10名"
+        },
+        {
+            "no": 71,
+            "date": "2026-10-17",
+            "base": "タイプウェルE",
+            "cat": "A-F拡張",
+            "ranks": [
+                {
+                    "name": "unused_HAL",
+                    "score": "37.356"
+                },
+                {
+                    "name": "goe",
+                    "score": "42.247"
+                },
+                {
+                    "name": "なろつぬろぶし",
+                    "score": "42.637"
+                },
+                {
+                    "name": "KAGEROU",
+                    "score": "43.226"
+                },
+                {
+                    "name": "うぇるあめ",
+                    "score": "45.557"
+                }
+            ],
+            "unit": "秒",
+            "note": "参加者のべ9名"
+        },
+        {
+            "no": 70,
+            "date": "2026-10-10",
+            "base": "e-typing長文",
+            "cat": "ハロウィン長文",
+            "ranks": [
+                {
+                    "name": "ゆたゆた",
+                    "score": "1345"
+                },
+                {
+                    "name": "Eito",
+                    "score": "1069"
+                },
+                {
+                    "name": "KAGEROU",
+                    "score": "859"
+                },
+                {
+                    "name": "えっっ",
+                    "score": "854"
+                },
+                {
+                    "name": "unused_HAL",
+                    "score": "743"
+                }
+            ],
+            "unit": "pt",
+            "note": "参加者のべ11名"
+        },
+        {
+            "no": 69,
+            "date": "2026-10-03",
+            "base": "タイプウェルE",
+            "cat": "基本英単語",
+            "ranks": [
+                {
+                    "name": "ゆたゆた",
+                    "score": "25.701"
+                },
+                {
+                    "name": "たのん",
+                    "score": "29.826"
+                },
+                {
+                    "name": "unused_HAL",
+                    "score": "33.387"
+                },
+                {
+                    "name": "how186wpm",
+                    "score": "37.5"
+                },
+                {
+                    "name": "KAGEROU",
+                    "score": "41.522"
+                }
+            ],
+            "unit": "秒",
+            "note": "参加者11名"
+        },
+        {
+            "no": 68,
+            "date": "2026-09-26",
+            "base": "Typing Tube対戦",
+            "cat": "-",
+            "ranks": [
+                {
+                    "name": "ゆたゆた",
+                    "score": "25"
+                },
+                {
+                    "name": "れんこん",
+                    "score": "19"
+                },
+                {
+                    "name": "Kishirow",
+                    "score": "10"
+                },
+                {
+                    "name": "KAGEROU",
+                    "score": "7"
+                },
+                {
+                    "name": "うぇるあめ",
+                    "score": "7"
+                }
+            ],
+            "unit": "pt",
+            "note": "参加者7名、1位5pt/2位4pt/…/5位1pt/6位以下0pt で5曲実施"
+        },
+        {
+            "no": 67,
+            "date": "2026-09-19",
+            "base": "実タイ",
+            "cat": "8月のお題",
+            "ranks": [
+                {
+                    "name": "ゆたゆた",
+                    "score": "296"
+                },
+                {
+                    "name": "えっっ",
+                    "score": "296"
+                },
+                {
+                    "name": "れんこん",
+                    "score": "274"
+                },
+                {
+                    "name": "うぇるあめ",
+                    "score": "246"
+                },
+                {
+                    "name": "スピードアキュレイト",
+                    "score": "225"
+                }
+            ],
+            "unit": "文字",
+            "note": "参加者のべ12名、同点は先着順"
+        },
+        {
+            "no": 66,
+            "date": "2026-09-05",
+            "base": "e-typing英語",
+            "cat": "表情",
+            "ranks": [
+                {
+                    "name": "ゆたゆた",
+                    "score": "680"
+                },
+                {
+                    "name": "俺は神様なのであーる！",
+                    "score": "604"
+                },
+                {
+                    "name": "how186wpm",
+                    "score": "592"
+                },
+                {
+                    "name": "unused_HAL",
+                    "score": "579"
+                },
+                {
+                    "name": "Lemon",
+                    "score": "521"
+                }
+            ],
+            "unit": "pt",
+            "note": "参加者11名"
+        },
+        {
+            "no": 65,
+            "date": "2026-08-30",
+            "base": "タイピング速度測定",
+            "cat": "-",
+            "ranks": [
+                {
+                    "name": "ゆたゆた",
+                    "score": "303"
+                },
+                {
+                    "name": "Eito",
+                    "score": "261"
+                },
+                {
+                    "name": "俺は神様なのであーる！",
+                    "score": "252"
+                },
+                {
+                    "name": "スピードアキュレイト",
+                    "score": "225"
+                },
+                {
+                    "name": "なろつぬろぶし",
+                    "score": "215"
+                }
+            ],
+            "unit": "文字",
+            "note": "参加者12名"
+        },
+        {
+            "no": 64,
+            "date": "2026-08-08",
+            "base": "タイプウェルE",
+            "cat": "基本英単語",
+            "ranks": [
+                {
+                    "name": "ゆたゆた",
+                    "score": "27.063"
+                },
+                {
+                    "name": "鉄馬",
+                    "score": "32.983"
+                },
+                {
+                    "name": "unused_HAL",
+                    "score": "33.173"
+                },
+                {
+                    "name": "うぇるあめ",
+                    "score": "42.869"
+                },
+                {
+                    "name": "Eito",
+                    "score": "44.457"
+                }
+            ],
+            "unit": "秒",
+            "note": "参加者6名"
+        },
+        {
+            "no": 63,
+            "date": "2026-08-01",
+            "base": "e-typing腕試し",
+            "cat": "夏の言葉",
+            "ranks": [
+                {
+                    "name": "ゆたゆた",
+                    "score": "946"
+                },
+                {
+                    "name": "KAGEROU",
+                    "score": "774"
+                },
+                {
+                    "name": "ぱちみす",
+                    "score": "625"
+                },
+                {
+                    "name": "uaaaaaaaa",
+                    "score": "612"
+                },
+                {
+                    "name": "鉄馬",
+                    "score": "595"
+                }
+            ],
+            "unit": "pt",
+            "note": "参加者のべ11名"
+        },
+        {
+            "no": 62,
+            "date": "2026-07-25",
+            "base": "e-typing腕試し",
+            "cat": "エコライフ",
+            "ranks": [
+                {
+                    "name": "Eito",
+                    "score": "834"
+                },
+                {
+                    "name": "KAGEROU",
+                    "score": "796"
+                },
+                {
+                    "name": "つべ",
+                    "score": "693"
+                },
+                {
+                    "name": "鉄馬",
+                    "score": "598"
+                },
+                {
+                    "name": "unused_HAL",
+                    "score": "523.5"
+                }
+            ],
+            "unit": "pt",
+            "note": "参加者6名"
+        },
+        {
+            "no": 61,
+            "date": "2026-07-18",
+            "base": "タイプウェルE",
+            "cat": "Q-Z拡張",
+            "ranks": [
+                {
+                    "name": "こお",
+                    "score": "31.409"
+                },
+                {
+                    "name": "ゆたゆた",
+                    "score": "36.324"
+                },
+                {
+                    "name": "unused_HAL",
+                    "score": "37.742"
+                },
+                {
+                    "name": "鉄馬",
+                    "score": "41.295"
+                },
+                {
+                    "name": "つべ",
+                    "score": "42.5"
+                }
+            ],
+            "unit": "秒",
+            "note": "参加者のべ10名"
+        },
+        {
+            "no": 60,
+            "date": "2026-07-04",
+            "base": "e-typing腕試し",
+            "cat": "初夏の言葉",
+            "ranks": [
+                {
+                    "name": "ゆたゆた",
+                    "score": "943"
+                },
+                {
+                    "name": "KAGEROU",
+                    "score": "791"
+                },
+                {
+                    "name": "えっっ",
+                    "score": "766"
+                },
+                {
+                    "name": "goe",
+                    "score": "721"
+                },
+                {
+                    "name": "むら",
+                    "score": "695"
+                }
+            ],
+            "unit": "pt",
+            "note": "参加者のべ13名"
+        },
+        {
+            "no": 59,
+            "date": "2026-06-20",
+            "base": "Taki",
+            "cat": "日本語10分",
+            "ranks": [
+                {
+                    "name": "えっっ",
+                    "score": "5027"
+                },
+                {
+                    "name": "れんこん",
+                    "score": "4994"
+                },
+                {
+                    "name": "むら",
+                    "score": "4839"
+                },
+                {
+                    "name": "n",
+                    "score": "4611"
+                },
+                {
+                    "name": "鉄馬",
+                    "score": "4394"
+                }
+            ],
+            "unit": "点",
+            "note": "参加者8名"
+        },
+        {
+            "no": 58,
+            "date": "2026-06-13",
+            "base": "TypeRacer",
+            "cat": "英語",
+            "ranks": [
+                {
+                    "name": "n",
+                    "score": "170"
+                },
+                {
+                    "name": "あんもと",
+                    "score": "163"
+                },
+                {
+                    "name": "こお",
+                    "score": "153"
+                },
+                {
+                    "name": "むら",
+                    "score": "125"
+                },
+                {
+                    "name": "鉄馬",
+                    "score": "123"
+                }
+            ],
+            "unit": "wpm",
+            "note": "参加者12名"
+        },
+        {
+            "no": 57,
+            "date": "2026-06-06",
+            "base": "タイプウェルR/K",
+            "cat": "常用",
+            "ranks": [
+                {
+                    "name": "ゆたゆた",
+                    "score": "20.871"
+                },
+                {
+                    "name": "Eito",
+                    "score": "22.256"
+                },
+                {
+                    "name": "こお",
+                    "score": "25.091"
+                },
+                {
+                    "name": "むら",
+                    "score": "26.09"
+                },
+                {
+                    "name": "れんこん",
+                    "score": "26.932"
+                }
+            ],
+            "unit": "秒",
+            "note": "参加者14名"
+        },
+        {
+            "no": 56,
+            "date": "2026-05-30",
+            "base": "タイプウェルE",
+            "cat": "基本英単語",
+            "ranks": [
+                {
+                    "name": "あんもと",
+                    "score": "27.386"
+                },
+                {
+                    "name": "ゆたゆた",
+                    "score": "27.902"
+                },
+                {
+                    "name": "たのん",
+                    "score": "29.488"
+                },
+                {
+                    "name": "こお",
+                    "score": "29.516"
+                },
+                {
+                    "name": "unused_HAL",
+                    "score": "31.588"
+                }
+            ],
+            "unit": "秒",
+            "note": "参加者11名"
+        },
+        {
+            "no": 55,
+            "date": "2026-05-24",
+            "base": "e-typing英語",
+            "cat": "あいづち",
+            "ranks": [
+                {
+                    "name": "ゆたゆた",
+                    "score": "632"
+                },
+                {
+                    "name": "つべ",
+                    "score": "613"
+                },
+                {
+                    "name": "むら",
+                    "score": "535"
+                },
+                {
+                    "name": "ぶってぃー",
+                    "score": "510"
+                },
+                {
+                    "name": "鉄馬",
+                    "score": "494"
+                }
+            ],
+            "unit": "pt",
+            "note": "参加者9名"
+        },
+        {
+            "no": 54,
+            "date": "2026-05-16",
+            "base": "Weather Typing",
+            "cat": "シングル",
+            "ranks": [
+                {
+                    "name": "ゆたゆた",
+                    "score": "122562"
+                },
+                {
+                    "name": "Eito",
+                    "score": "106923"
+                },
+                {
+                    "name": "あんもと",
+                    "score": "99403"
+                },
+                {
+                    "name": "tiwa!",
+                    "score": "85302"
+                },
+                {
+                    "name": "スピードアキュレイト",
+                    "score": "83761"
+                }
+            ],
+            "unit": "pt",
+            "note": "参加者10名"
+        },
+        {
+            "no": 53,
+            "date": "2026-05-10",
+            "base": "e-typing腕試し",
+            "cat": "給食のおかず",
+            "ranks": [
+                {
+                    "name": "ゆたゆた",
+                    "score": "917"
+                },
+                {
+                    "name": "俺は神様なのであーる！",
+                    "score": "767"
+                },
+                {
+                    "name": "KAGEROU",
+                    "score": "731"
+                },
+                {
+                    "name": "スピードアキュレイト",
+                    "score": "640"
+                },
+                {
+                    "name": "uaaaaaaaa",
+                    "score": "626"
+                }
+            ],
+            "unit": "pt",
+            "note": "参加者のべ13名"
+        },
+        {
+            "no": 52,
+            "date": "2026-04-26",
+            "base": "タイピング速度測定",
+            "cat": "-",
+            "ranks": [
+                {
+                    "name": "ゆたゆた",
+                    "score": "316"
+                },
+                {
+                    "name": "KAGEROU",
+                    "score": "276"
+                },
+                {
+                    "name": "Eito",
+                    "score": "273"
+                },
+                {
+                    "name": "こお",
+                    "score": "269"
+                },
+                {
+                    "name": "yago",
+                    "score": "229"
+                }
+            ],
+            "unit": "文字",
+            "note": "参加者のべ16名"
+        },
+        {
+            "no": 51,
+            "date": "2026-04-19",
+            "base": "Monkeytype",
+            "cat": "English 60s",
+            "ranks": [
+                {
+                    "name": "ゆたゆた",
+                    "score": "163"
+                },
+                {
+                    "name": "KAGEROU",
+                    "score": "155"
+                },
+                {
+                    "name": "こお",
+                    "score": "155"
+                },
+                {
+                    "name": "鉄馬",
+                    "score": "145"
+                },
+                {
+                    "name": "俺は神様なのであーる！",
+                    "score": "145"
+                }
+            ],
+            "unit": "wpm",
+            "note": "参加者11名"
+        },
+        {
+            "no": 50,
+            "date": "2026-04-12",
+            "base": "e-typing腕試し",
+            "cat": "魚のことわざ",
+            "ranks": [
+                {
+                    "name": "ゆたゆた",
+                    "score": "939"
+                },
+                {
+                    "name": "KAGEROU",
+                    "score": "783"
+                },
+                {
+                    "name": "Eito",
+                    "score": "735"
+                },
+                {
+                    "name": "つべ",
+                    "score": "645"
+                },
+                {
+                    "name": "スピードアキュレイト",
+                    "score": "632"
+                }
+            ],
+            "unit": "pt",
+            "note": "参加者のべ16名"
+        },
+        {
+            "no": 49,
+            "date": "2026-04-05",
+            "base": "Weather Typing",
+            "cat": "シングル",
+            "ranks": [
+                {
+                    "name": "ゆたゆた",
+                    "score": "127898"
+                },
+                {
+                    "name": "こお",
+                    "score": "112450"
+                },
+                {
+                    "name": "Eito",
+                    "score": "106381"
+                },
+                {
+                    "name": "KAGEROU",
+                    "score": "93897"
+                },
+                {
+                    "name": "スピードアキュレイト",
+                    "score": "81537"
+                }
+            ],
+            "unit": "pt",
+            "note": "参加者のべ14名"
+        },
+        {
+            "no": 48,
+            "date": "2026-03-29",
+            "base": "e-typing腕試し",
+            "cat": "春の言葉",
+            "ranks": [
+                {
+                    "name": "ゆたゆた",
+                    "score": "1032"
+                },
+                {
+                    "name": "Eito",
+                    "score": "864"
+                },
+                {
+                    "name": "えっっ",
+                    "score": "809"
+                },
+                {
+                    "name": "KAGEROU",
+                    "score": "763"
+                },
+                {
+                    "name": "スピードアキュレイト",
+                    "score": "718"
+                }
+            ],
+            "unit": "pt",
+            "note": "参加者のべ14名"
+        },
+        {
+            "no": 47,
+            "date": "2026-03-22",
+            "base": "実タイ",
+            "cat": "3月のお題",
+            "ranks": [
+                {
+                    "name": "yago",
+                    "score": "323"
+                },
+                {
+                    "name": "ゆたゆた",
+                    "score": "312"
+                },
+                {
+                    "name": "KAGEROU",
+                    "score": "250"
+                },
+                {
+                    "name": "鉄馬",
+                    "score": "238"
+                },
+                {
+                    "name": "うぇるあめ",
+                    "score": "214"
+                }
+            ],
+            "unit": "文字",
+            "note": "参加者9名"
+        },
+        {
+            "no": 46,
+            "date": "2026-03-15",
+            "base": "タイプウェルO",
+            "cat": "数字",
+            "ranks": [
+                {
+                    "name": "n",
+                    "score": "16.63"
+                },
+                {
+                    "name": "つべ",
+                    "score": "20.359"
+                },
+                {
+                    "name": "uaaaaaaaa",
+                    "score": "39.448"
+                },
+                {
+                    "name": "鉄馬",
+                    "score": "43.609"
+                },
+                {
+                    "name": "コブレイ",
+                    "score": "46.589"
+                }
+            ],
+            "unit": "秒",
+            "note": "参加者9名"
+        },
+        {
+            "no": 45,
+            "date": "2026-03-01",
+            "base": "e-typing英語",
+            "cat": "慣用句",
+            "ranks": [
+                {
+                    "name": "たのん",
+                    "score": "725"
+                },
+                {
+                    "name": "ゆたゆた",
+                    "score": "682"
+                },
+                {
+                    "name": "つべ",
+                    "score": "603"
+                },
+                {
+                    "name": "えっっ",
+                    "score": "556"
+                },
+                {
+                    "name": "鉄馬",
+                    "score": "542"
+                }
+            ],
+            "unit": "pt",
+            "note": "参加者12名"
+        },
+        {
+            "no": 44,
+            "date": "2026-02-21",
+            "base": "タイプウェルO",
+            "cat": "数字",
+            "ranks": [
+                {
+                    "name": "つべ",
+                    "score": "22.503"
+                },
+                {
+                    "name": "unused_HAL",
+                    "score": "26.792"
+                },
+                {
+                    "name": "こお",
+                    "score": "35.019"
+                },
+                {
+                    "name": "uaaaaaaaa",
+                    "score": "37.65"
+                },
+                {
+                    "name": "えっっ",
+                    "score": "41.7"
+                }
+            ],
+            "unit": "秒",
+            "note": "参加者10名"
+        },
+        {
+            "no": 43,
+            "date": "2026-02-08",
+            "base": "タイプウェルR/K",
+            "cat": "常用",
+            "ranks": [
+                {
+                    "name": "unused_HAL",
+                    "score": "27.577"
+                },
+                {
+                    "name": "つべ",
+                    "score": "29.533"
+                },
+                {
+                    "name": "鉄馬",
+                    "score": "31.732"
+                },
+                {
+                    "name": "コブレイ",
+                    "score": "32.119"
+                },
+                {
+                    "name": "うぇるあめ",
+                    "score": "32.332"
+                }
+            ],
+            "unit": "秒",
+            "note": "参加者7名"
+        },
+        {
+            "no": 42,
+            "date": "2026-02-01",
+            "base": "Monkeytype",
+            "cat": "English 15s",
+            "ranks": [
+                {
+                    "name": "あんもと",
+                    "score": "187"
+                },
+                {
+                    "name": "ゆたゆた",
+                    "score": "184"
+                },
+                {
+                    "name": "Eito",
+                    "score": "182"
+                },
+                {
+                    "name": "KAGEROU",
+                    "score": "176"
+                },
+                {
+                    "name": "つべ",
+                    "score": "165"
+                }
+            ],
+            "unit": "wpm",
+            "note": "参加者9名"
+        },
+        {
+            "no": 41,
+            "date": "2026-01-25",
+            "base": "タイピング速度測定",
+            "cat": "-",
+            "ranks": [
+                {
+                    "name": "ゆたゆた",
+                    "score": "308"
+                },
+                {
+                    "name": "まるくん",
+                    "score": "251"
+                },
+                {
+                    "name": "yago",
+                    "score": "241"
+                },
+                {
+                    "name": "うぇるあめ",
+                    "score": "210"
+                },
+                {
+                    "name": "だだだ",
+                    "score": "206"
+                }
+            ],
+            "unit": "文字",
+            "note": "参加者9名"
+        },
+        {
+            "no": 40,
+            "date": "2026-01-18",
+            "base": "実タイ",
+            "cat": "1月のお題",
+            "ranks": [
+                {
+                    "name": "えっっ",
+                    "score": "303"
+                },
+                {
+                    "name": "goe",
+                    "score": "293"
+                },
+                {
+                    "name": "鉄馬",
+                    "score": "262"
+                },
+                {
+                    "name": "Eito",
+                    "score": "258"
+                },
+                {
+                    "name": "うぇるあめ",
+                    "score": "218"
+                }
+            ],
+            "unit": "文字",
+            "note": "参加者7名"
+        },
+        {
+            "no": 39,
+            "date": "2026-01-11",
+            "base": "Monkeytype",
+            "cat": "English 60s",
+            "ranks": [
+                {
+                    "name": "鉄馬",
+                    "score": "144.99"
+                },
+                {
+                    "name": "paraphrohn",
+                    "score": "142.39"
+                },
+                {
+                    "name": "ゆたゆた",
+                    "score": "139"
+                },
+                {
+                    "name": "unused_HAL",
+                    "score": "133.59"
+                },
+                {
+                    "name": "つべ",
+                    "score": "132.62"
+                }
+            ],
+            "unit": "wpm",
+            "note": "参加者7名"
+        },
+        {
+            "no": 38,
+            "date": "2025-12-27",
+            "base": "e-typing英語",
+            "cat": "映画",
+            "ranks": [
+                {
+                    "name": "えっっ",
+                    "score": "562"
+                },
+                {
+                    "name": "鉄馬",
+                    "score": "515"
+                },
+                {
+                    "name": "つべ",
+                    "score": "505"
+                },
+                {
+                    "name": "うぇるあめ",
+                    "score": "489"
+                },
+                {
+                    "name": "faz",
+                    "score": "267"
+                }
+            ],
+            "unit": "pt",
+            "note": "参加者5名"
+        },
+        {
+            "no": 37,
+            "date": "2025-12-20",
+            "base": "e-typing長文",
+            "cat": "クリスマス長文",
+            "ranks": [
+                {
+                    "name": "Eito",
+                    "score": "878"
+                },
+                {
+                    "name": "mem",
+                    "score": "753"
+                },
+                {
+                    "name": "つべ",
+                    "score": "672"
+                },
+                {
+                    "name": "鉄馬",
+                    "score": "663"
+                },
+                {
+                    "name": "うぇるあめ",
+                    "score": "659"
+                }
+            ],
+            "unit": "pt",
+            "note": "参加者6名"
+        },
+        {
+            "no": 36,
+            "date": "2025-12-13",
+            "base": "e-typing腕試し",
+            "cat": "擬音・擬態語",
+            "ranks": [
+                {
+                    "name": "Eito",
+                    "score": "793"
+                },
+                {
+                    "name": "鉄馬",
+                    "score": "584"
+                },
+                {
+                    "name": "つべ",
+                    "score": "572"
+                },
+                {
+                    "name": "うぇるあめ",
+                    "score": "571"
+                },
+                {
+                    "name": "えっっ",
+                    "score": "510"
+                }
+            ],
+            "unit": "pt",
+            "note": "参加者5名、かな（オレンジ色）は1.5倍補正"
+        },
+        {
+            "no": 35,
+            "date": "2025-12-06",
+            "base": "打鍵トレーナー",
+            "cat": "限界打鍵",
+            "ranks": [
+                {
+                    "name": "えっっ",
+                    "score": "854"
+                },
+                {
+                    "name": "yago",
+                    "score": "832"
+                },
+                {
+                    "name": "たのん",
+                    "score": "778"
+                },
+                {
+                    "name": "うぇるあめ",
+                    "score": "664"
+                },
+                {
+                    "name": "鉄馬",
+                    "score": "648"
+                }
+            ],
+            "unit": "打鍵",
+            "note": "参加者5名"
+        },
+        {
+            "no": 34,
+            "date": "2025-11-29",
+            "base": "Typing Tube対戦",
+            "cat": "-",
+            "ranks": [
+                {
+                    "name": "Windmill",
+                    "score": "35"
+                },
+                {
+                    "name": "うぇるあめ",
+                    "score": "20"
+                },
+                {
+                    "name": "えっっ",
+                    "score": "19"
+                },
+                {
+                    "name": "はい",
+                    "score": "16"
+                },
+                {
+                    "name": "ハピ",
+                    "score": "11"
+                }
+            ],
+            "unit": "pt",
+            "note": "参加者7名、1位5pt/2位4pt/…/5位1pt/6位以下0pt で7曲実施"
+        },
+        {
+            "no": 33,
+            "date": "2025-11-22",
+            "base": "e-typing腕試し",
+            "cat": "短いことわざ",
+            "ranks": [
+                {
+                    "name": "Eito",
+                    "score": "668"
+                },
+                {
+                    "name": "uaaaaaaaa",
+                    "score": "643"
+                },
+                {
+                    "name": "鉄馬",
+                    "score": "576"
+                },
+                {
+                    "name": "うぇるあめ",
+                    "score": "533"
+                },
+                {
+                    "name": "Eito(K)",
+                    "score": "81"
+                }
+            ],
+            "unit": "pt",
+            "note": "参加者のべ5名、かな（オレンジ色）は1.5倍補正"
+        },
+        {
+            "no": 32,
+            "date": "2025-11-15",
+            "base": "Weather Typing",
+            "cat": "シングル",
+            "ranks": [
+                {
+                    "name": "えふ",
+                    "score": "135267"
+                },
+                {
+                    "name": "たのん",
+                    "score": "93258"
+                },
+                {
+                    "name": "yago",
+                    "score": "89346"
+                },
+                {
+                    "name": "tiwa!",
+                    "score": "82954"
+                },
+                {
+                    "name": "つべ",
+                    "score": "78335"
+                }
+            ],
+            "unit": "pt",
+            "note": "参加者8名"
+        },
+        {
+            "no": 31,
+            "date": "2025-11-09",
+            "base": "タイプウェルO",
+            "cat": "のみ",
+            "ranks": [
+                {
+                    "name": "n",
+                    "score": "23.6"
+                },
+                {
+                    "name": "paraphrohn",
+                    "score": "31.4"
+                },
+                {
+                    "name": "うぇるあめ",
+                    "score": "41.3"
+                },
+                {
+                    "name": "つべ",
+                    "score": "45.3"
+                },
+                {
+                    "name": "鉄馬",
+                    "score": "50.5"
+                }
+            ],
+            "unit": "秒",
+            "note": "参加者5名"
+        },
+        {
+            "no": 30,
+            "date": "2025-11-01",
+            "base": "e-typing腕試し",
+            "cat": "秋の言葉",
+            "ranks": [
+                {
+                    "name": "n",
+                    "score": "802"
+                },
+                {
+                    "name": "Eito",
+                    "score": "684"
+                },
+                {
+                    "name": "つべ",
+                    "score": "676"
+                },
+                {
+                    "name": "うぇるあめ",
+                    "score": "567"
+                },
+                {
+                    "name": "鉄馬",
+                    "score": "543"
+                }
+            ],
+            "unit": "pt",
+            "note": "参加者5名"
+        },
+        {
+            "no": 29,
+            "date": "2025-10-25",
+            "base": "TypeRacer",
+            "cat": "英語",
+            "ranks": [
+                {
+                    "name": "n",
+                    "score": "183"
+                },
+                {
+                    "name": "つべ",
+                    "score": "117"
+                },
+                {
+                    "name": "Eito",
+                    "score": "113"
+                },
+                {
+                    "name": "うぇるあめ",
+                    "score": "112"
+                },
+                {
+                    "name": "鉄馬",
+                    "score": "110"
+                }
+            ],
+            "unit": "wpm",
+            "note": "参加者5名"
+        },
+        {
+            "no": 28,
+            "date": "2025-10-18",
+            "base": "打鍵トレーナー",
+            "cat": "モーモー打鍵（英語）",
+            "ranks": [
+                {
+                    "name": "n",
+                    "score": "801"
+                },
+                {
+                    "name": "あんもと",
+                    "score": "750"
+                },
+                {
+                    "name": "paraphrohn",
+                    "score": "708"
+                },
+                {
+                    "name": "たのん",
+                    "score": "693"
+                },
+                {
+                    "name": "Eito",
+                    "score": "576"
+                }
+            ],
+            "unit": "打鍵",
+            "note": "参加者8名"
+        },
+        {
+            "no": 27,
+            "date": "2025-10-11",
+            "base": "実タイ",
+            "cat": "10月のお題",
+            "ranks": [
+                {
+                    "name": "えっっ",
+                    "score": "324"
+                },
+                {
+                    "name": "yago",
+                    "score": "304"
+                },
+                {
+                    "name": "れんこん",
+                    "score": "295"
+                },
+                {
+                    "name": "あんもと",
+                    "score": "266"
+                },
+                {
+                    "name": "Eito",
+                    "score": "263"
+                }
+            ],
+            "unit": "文字",
+            "note": "参加者7名"
+        },
+        {
+            "no": 26,
+            "date": "2025-10-04",
+            "base": "打鍵トレーナー",
+            "cat": "さくさくタイピング",
+            "ranks": [
+                {
+                    "name": "Eito",
+                    "score": "986"
+                },
+                {
+                    "name": "yago",
+                    "score": "875"
+                },
+                {
+                    "name": "つべ",
+                    "score": "822"
+                },
+                {
+                    "name": "れんこん",
+                    "score": "763"
+                },
+                {
+                    "name": "あんもと",
+                    "score": "682.5"
+                }
+            ],
+            "unit": "打鍵",
+            "note": "参加者10名、かな（オレンジ色）は1.5倍補正"
+        },
+        {
+            "no": 25,
+            "date": "2025-09-27",
+            "base": "e-typing長文",
+            "cat": "秋の長文",
+            "ranks": [
+                {
+                    "name": "Eito",
+                    "score": "918"
+                },
+                {
+                    "name": "れんこん",
+                    "score": "821"
+                },
+                {
+                    "name": "えっっ",
+                    "score": "809"
+                },
+                {
+                    "name": "あんもと",
+                    "score": "792"
+                },
+                {
+                    "name": "うぇるあめ",
+                    "score": "730"
+                }
+            ],
+            "unit": "pt",
+            "note": "参加者7名、かな（オレンジ色）は1.5倍補正"
+        },
+        {
+            "no": 24,
+            "date": "2025-09-13",
+            "base": "タイピング速度測定",
+            "cat": "-",
+            "ranks": [
+                {
+                    "name": "paraphrohn",
+                    "score": "244"
+                },
+                {
+                    "name": "たのん",
+                    "score": "230"
+                },
+                {
+                    "name": "鉄馬",
+                    "score": "213"
+                },
+                {
+                    "name": "つべ",
+                    "score": "210"
+                },
+                {
+                    "name": "うぇるあめ",
+                    "score": "208"
+                }
+            ],
+            "unit": "文字",
+            "note": "参加者5名"
+        },
+        {
+            "no": 23,
+            "date": "2025-09-06",
+            "base": "e-typing腕試し",
+            "cat": "元気が出る言葉",
+            "ranks": [
+                {
+                    "name": "しば",
+                    "score": "810"
+                },
+                {
+                    "name": "えっっ",
+                    "score": "807"
+                },
+                {
+                    "name": "たのん",
+                    "score": "749"
+                },
+                {
+                    "name": "つべ",
+                    "score": "702"
+                },
+                {
+                    "name": "鉄馬",
+                    "score": "615"
+                }
+            ],
+            "unit": "pt",
+            "note": "参加者7名"
+        },
+        {
+            "no": 22,
+            "date": "2025-08-30",
+            "base": "Typing Tube対戦",
+            "cat": "-",
+            "ranks": [
+                {
+                    "name": "n",
+                    "score": "32"
+                },
+                {
+                    "name": "Windmill",
+                    "score": "24"
+                },
+                {
+                    "name": "こお",
+                    "score": "16"
+                },
+                {
+                    "name": "あんもと",
+                    "score": "16"
+                },
+                {
+                    "name": "はい",
+                    "score": "9"
+                }
+            ],
+            "unit": "pt",
+            "note": "参加者8名、1位5pt/2位4pt/…/5位1pt/6位以下0pt で7曲実施"
+        },
+        {
+            "no": 21,
+            "date": "2025-08-23",
+            "base": "TypeRacer",
+            "cat": "英語",
+            "ranks": [
+                {
+                    "name": "こお",
+                    "score": "153"
+                },
+                {
+                    "name": "たのん",
+                    "score": "152"
+                },
+                {
+                    "name": "三食小籠包",
+                    "score": "150"
+                },
+                {
+                    "name": "ゆーくん",
+                    "score": "146"
+                },
+                {
+                    "name": "れんこん",
+                    "score": "110"
+                }
+            ],
+            "unit": "wpm",
+            "note": "参加者7名"
+        },
+        {
+            "no": 20,
+            "date": "2025-08-16",
+            "base": "タイピング速度測定",
+            "cat": "-",
+            "ranks": [
+                {
+                    "name": "goe",
+                    "score": "246"
+                },
+                {
+                    "name": "paraphrohn",
+                    "score": "233"
+                },
+                {
+                    "name": "しば",
+                    "score": "227"
+                },
+                {
+                    "name": "うぇるあめ",
+                    "score": "207"
+                },
+                {
+                    "name": "蒼天つむぐ",
+                    "score": "206"
+                }
+            ],
+            "unit": "文字",
+            "note": "参加者8名"
+        },
+        {
+            "no": 19,
+            "date": "2025-08-09",
+            "base": "タイプウェルE",
+            "cat": "拡張G-P",
+            "ranks": [
+                {
+                    "name": "n",
+                    "score": "27.919"
+                },
+                {
+                    "name": "たのん",
+                    "score": "32.092"
+                },
+                {
+                    "name": "yonezuosi",
+                    "score": "34.488"
+                },
+                {
+                    "name": "なろつ",
+                    "score": "43.333"
+                },
+                {
+                    "name": "つべ",
+                    "score": "43.902"
+                }
+            ],
+            "unit": "秒",
+            "note": "参加者8名"
+        },
+        {
+            "no": 18,
+            "date": "2025-08-02",
+            "base": "タイピング速度測定",
+            "cat": "-",
+            "ranks": [
+                {
+                    "name": "paraphrohn",
+                    "score": "247"
+                },
+                {
+                    "name": "goe",
+                    "score": "243"
+                },
+                {
+                    "name": "あんもと",
+                    "score": "230"
+                },
+                {
+                    "name": "うぇるあめ",
+                    "score": "200"
+                },
+                {
+                    "name": "鉄馬",
+                    "score": "200"
+                }
+            ],
+            "unit": "文字",
+            "note": "参加者5名"
+        },
+        {
+            "no": 17,
+            "date": "2025-07-26",
+            "base": "実タイ",
+            "cat": "8月のお題",
+            "ranks": [
+                {
+                    "name": "えっっ",
+                    "score": "315"
+                },
+                {
+                    "name": "鉄馬",
+                    "score": "221"
+                },
+                {
+                    "name": "うぇるあめ",
+                    "score": "211"
+                },
+                {
+                    "name": "しば",
+                    "score": "211"
+                },
+                {
+                    "name": "つべ",
+                    "score": "154"
+                }
+            ],
+            "unit": "文字",
+            "note": "参加者5名"
+        },
+        {
+            "no": 16,
+            "date": "2025-07-19",
+            "base": "TypeRacer",
+            "cat": "英語",
+            "ranks": [
+                {
+                    "name": "あんもと",
+                    "score": "145"
+                },
+                {
+                    "name": "つべ",
+                    "score": "142"
+                },
+                {
+                    "name": "うぇるあめ",
+                    "score": "110"
+                },
+                {
+                    "name": "まるくん",
+                    "score": "107"
+                },
+                {
+                    "name": "鉄馬",
+                    "score": "96"
+                }
+            ],
+            "unit": "wpm",
+            "note": "参加者5名"
+        },
+        {
+            "no": 15,
+            "date": "2025-07-05",
+            "base": "Weather Typing",
+            "cat": "シングル",
+            "ranks": [
+                {
+                    "name": "あんもと",
+                    "score": "96655"
+                },
+                {
+                    "name": "まるくん",
+                    "score": "94428"
+                },
+                {
+                    "name": "れんこん",
+                    "score": "85176"
+                },
+                {
+                    "name": "つべ",
+                    "score": "84347"
+                },
+                {
+                    "name": "うぇるあめ",
+                    "score": "76867"
+                }
+            ],
+            "unit": "pt",
+            "note": "参加者7名"
+        },
+        {
+            "no": 14,
+            "date": "2025-06-14",
+            "base": "e-typing腕試し",
+            "cat": "元気が出る言葉",
+            "ranks": [
+                {
+                    "name": "ゆーくん",
+                    "score": "787"
+                },
+                {
+                    "name": "まるくん",
+                    "score": "734"
+                },
+                {
+                    "name": "たのん",
+                    "score": "651"
+                },
+                {
+                    "name": "yonezuosi",
+                    "score": "648"
+                },
+                {
+                    "name": "つべ",
+                    "score": "629"
+                }
+            ],
+            "unit": "pt",
+            "note": "参加者7名"
+        },
+        {
+            "no": 13,
+            "date": "2025-06-07",
+            "base": "e-typing長文",
+            "cat": "雨の長文",
+            "ranks": [
+                {
+                    "name": "ゆーくん",
+                    "score": "917"
+                },
+                {
+                    "name": "goe",
+                    "score": "892"
+                },
+                {
+                    "name": "つべ",
+                    "score": "863"
+                },
+                {
+                    "name": "えっっ",
+                    "score": "808"
+                },
+                {
+                    "name": "三食小籠包",
+                    "score": "769"
+                }
+            ],
+            "unit": "pt",
+            "note": "参加者8名"
+        },
+        {
+            "no": 12,
+            "date": "2025-05-31",
+            "base": "タイプウェルO",
+            "cat": "混在",
+            "ranks": [
+                {
+                    "name": "たのん",
+                    "score": "26.421"
+                },
+                {
+                    "name": "yonezuosi",
+                    "score": "34.49"
+                },
+                {
+                    "name": "paraphrohn",
+                    "score": "35.848"
+                },
+                {
+                    "name": "つべ",
+                    "score": "37.017"
+                },
+                {
+                    "name": "うぇるあめ",
+                    "score": "47.732"
+                }
+            ],
+            "unit": "秒",
+            "note": "参加者7名"
+        },
+        {
+            "no": 11,
+            "date": "2025-05-24",
+            "base": "e-typing腕試し",
+            "cat": "大好きなおやつ",
+            "ranks": [
+                {
+                    "name": "goe",
+                    "score": "751"
+                },
+                {
+                    "name": "ゆーくん",
+                    "score": "715"
+                },
+                {
+                    "name": "まるくん",
+                    "score": "667"
+                },
+                {
+                    "name": "つべ",
+                    "score": "634"
+                },
+                {
+                    "name": "yonezuosi",
+                    "score": "615"
+                }
+            ],
+            "unit": "pt",
+            "note": "参加者8名"
+        },
+        {
+            "no": 10,
+            "date": "2025-05-17",
+            "base": "TypeRacer",
+            "cat": "インドネシア語",
+            "ranks": [
+                {
+                    "name": "たのん",
+                    "score": "717"
+                },
+                {
+                    "name": "paraphrohn",
+                    "score": "692"
+                },
+                {
+                    "name": "yonezuosi",
+                    "score": "537"
+                },
+                {
+                    "name": "なろつ",
+                    "score": "536"
+                },
+                {
+                    "name": "うぇるあめ",
+                    "score": "531"
+                }
+            ],
+            "unit": "cpm",
+            "note": "参加者10名"
+        },
+        {
+            "no": 9,
+            "date": "2025-05-10",
+            "base": "e-typing長文",
+            "cat": "家電の長文",
+            "ranks": [
+                {
+                    "name": "ゆーくん",
+                    "score": "840"
+                },
+                {
+                    "name": "えっっ",
+                    "score": "828"
+                },
+                {
+                    "name": "paraphrohn",
+                    "score": "823"
+                },
+                {
+                    "name": "つべ",
+                    "score": "804"
+                },
+                {
+                    "name": "yonezuosi",
+                    "score": "780"
+                }
+            ],
+            "unit": "pt",
+            "note": "参加者10名"
+        },
+        {
+            "no": 8,
+            "date": "2025-05-03",
+            "base": "TypeRacer",
+            "cat": "英語",
+            "ranks": [
+                {
+                    "name": "あんもと",
+                    "score": "148"
+                },
+                {
+                    "name": "つべ",
+                    "score": "135"
+                },
+                {
+                    "name": "れんこん",
+                    "score": "104"
+                },
+                {
+                    "name": "うぇるあめ",
+                    "score": "101"
+                },
+                {
+                    "name": "-",
+                    "score": "-"
+                }
+            ],
+            "unit": "wpm",
+            "note": "参加者4名"
+        },
+        {
+            "no": 7,
+            "date": "2025-04-19",
+            "base": "タイプウェルO",
+            "cat": "すべキー",
+            "ranks": [
+                {
+                    "name": "つべ",
+                    "score": "44.3"
+                },
+                {
+                    "name": "ゆーくん",
+                    "score": "71.6"
+                },
+                {
+                    "name": "うぇるあめ",
+                    "score": "74.5"
+                },
+                {
+                    "name": "なろつ",
+                    "score": "76.2"
+                },
+                {
+                    "name": "鉄馬",
+                    "score": "90.5"
+                }
+            ],
+            "unit": "wpm",
+            "note": "参加者5名"
+        },
+        {
+            "no": 6,
+            "date": "2025-04-12",
+            "base": "実タイ",
+            "cat": "4月のお題",
+            "ranks": [
+                {
+                    "name": "えっっ",
+                    "score": "313"
+                },
+                {
+                    "name": "ゆーくん",
+                    "score": "292"
+                },
+                {
+                    "name": "yago",
+                    "score": "282"
+                },
+                {
+                    "name": "鉄馬",
+                    "score": "241"
+                },
+                {
+                    "name": "うぇるあめ",
+                    "score": "224"
+                }
+            ],
+            "unit": "文字",
+            "note": "参加者7名"
+        },
+        {
+            "no": 5,
+            "date": "2025-04-05",
+            "base": "e-typing腕試し",
+            "cat": "元気が出る言葉",
+            "ranks": [
+                {
+                    "name": "ゆーくん",
+                    "score": "805"
+                },
+                {
+                    "name": "たのん",
+                    "score": "717"
+                },
+                {
+                    "name": "つべ",
+                    "score": "633"
+                },
+                {
+                    "name": "うぇるあめ",
+                    "score": "628"
+                },
+                {
+                    "name": "uaaaaaaaa",
+                    "score": "622"
+                }
+            ],
+            "unit": "pt",
+            "note": "参加者7名"
+        },
+        {
+            "no": 4,
+            "date": "2025-03-22",
+            "base": "タイプウェルE",
+            "cat": "拡張Q-Z",
+            "ranks": [
+                {
+                    "name": "yonezuosi",
+                    "score": "36.738"
+                },
+                {
+                    "name": "goe",
+                    "score": "42.884"
+                },
+                {
+                    "name": "つべ",
+                    "score": "43.589"
+                },
+                {
+                    "name": "うぇるあめ",
+                    "score": "47.715"
+                },
+                {
+                    "name": "-",
+                    "score": "-"
+                }
+            ],
+            "unit": "秒",
+            "note": "参加者4名"
+        },
+        {
+            "no": 3,
+            "date": "2025-03-15",
+            "base": "実タイ",
+            "cat": "3月のお題",
+            "ranks": [
+                {
+                    "name": "えっっ",
+                    "score": "310"
+                },
+                {
+                    "name": "つべ",
+                    "score": "251"
+                },
+                {
+                    "name": "うぇるあめ",
+                    "score": "251"
+                },
+                {
+                    "name": "鉄馬",
+                    "score": "234"
+                },
+                {
+                    "name": "-",
+                    "score": "-"
+                }
+            ],
+            "unit": "文字",
+            "note": "参加者4名"
+        },
+        {
+            "no": 2,
+            "date": "2025-03-08",
+            "base": "monkeytype",
+            "cat": "English 30s",
+            "ranks": [
+                {
+                    "name": "yonezuosi",
+                    "score": "177"
+                },
+                {
+                    "name": "つべ",
+                    "score": "167"
+                },
+                {
+                    "name": "こうたん",
+                    "score": "157"
+                },
+                {
+                    "name": "goe",
+                    "score": "142"
+                },
+                {
+                    "name": "なろつ",
+                    "score": "127"
+                }
+            ],
+            "unit": "wpm",
+            "note": "参加者8名"
+        },
+        {
+            "no": 1,
+            "date": "2025-03-01",
+            "base": "e-typing長文",
+            "cat": "自己PR長文",
+            "ranks": [
+                {
+                    "name": "yonezuosi",
+                    "score": "860"
+                },
+                {
+                    "name": "えっっ",
+                    "score": "808"
+                },
+                {
+                    "name": "ゆーくん",
+                    "score": "798"
+                },
+                {
+                    "name": "たのん",
+                    "score": "749"
+                },
+                {
+                    "name": "つべ",
+                    "score": "700"
+                }
+            ],
+            "unit": "pt",
+            "note": "参加者7名"
+        }
+    ];
+---
+<Layout pageTitle={pageTitle} description={description}>
+    <h1>うぇるあめ杯 歴代ランカー</h1>
+    <p>
+        毎週土曜の配信で行っている視聴者参加型タイピング大会「うぇるあめ杯」の、各回の上位 5 名の記録です。<br>
+        ルールと参加のしかたは<a href="/stream/">配信と視聴者参加企画</a>のページをご覧ください。
+    </p>
+    <p class="sort-hint">▼ の付いた見出しを押すと並べ替えられます。順位の列は名前順に並びます。</p>
+
+    <div class="table-wrap">
+        <table id="cupTable">
+            <thead>
+                <tr>
+                    <th scope="col"><button type="button" class="sort-btn" data-sort="no">回<span class="sort-ind">▼</span></button></th>
+                    <th scope="col">日付</th>
+                    <th scope="col"><button type="button" class="sort-btn" data-sort="event">種目<span class="sort-ind">▼</span></button></th>
+                    <th scope="col">カテゴリ</th>
+                    <th scope="col"><button type="button" class="sort-btn" data-sort="r0">1 位<span class="sort-ind">▼</span></button></th>
+                    <th scope="col"><button type="button" class="sort-btn" data-sort="r1">2 位<span class="sort-ind">▼</span></button></th>
+                    <th scope="col"><button type="button" class="sort-btn" data-sort="r2">3 位<span class="sort-ind">▼</span></button></th>
+                    <th scope="col"><button type="button" class="sort-btn" data-sort="r3">4 位<span class="sort-ind">▼</span></button></th>
+                    <th scope="col"><button type="button" class="sort-btn" data-sort="r4">5 位<span class="sort-ind">▼</span></button></th>
+                    <th scope="col">備考</th>
+                </tr>
+            </thead>
+            <tbody>
+                {results.map((r) => (
+                    <tr
+                        data-no={r.no}
+                        data-base={r.base}
+                        data-cat={r.cat}
+                        data-r0={r.ranks[0].name}
+                        data-r1={r.ranks[1].name}
+                        data-r2={r.ranks[2].name}
+                        data-r3={r.ranks[3].name}
+                        data-r4={r.ranks[4].name}
+                    >
+                        <td class="nw">{r.no}</td>
+                        <td class="nw">{r.date}</td>
+                        <td class="event-cell">{r.base}</td>
+                        <td class="cat-cell">{r.cat}</td>
+                        {r.ranks.map((p) => (
+                            <td class="rank-cell">
+                                <span class={p.name === '-' ? 'rank-cell__empty' : 'rank-cell__name'}>{p.name}</span>
+                                {p.name !== '-' && (
+                                    <span class="rank-cell__score nw">{p.score}{r.unit ? ' ' + r.unit : ''}</span>
+                                )}
+                            </td>
+                        ))}
+                        <td class="note-cell">{r.note}</td>
+                    </tr>
+                ))}
+            </tbody>
+        </table>
+    </div>
+</Layout>
+
+<script>
+    function initCupSort() {
+        const table = document.getElementById('cupTable');
+        if (!table) return;
+        const tbody = table.tBodies[0];
+        const rows = Array.prototype.slice.call(tbody.rows);
+        let key = 'no';
+        let dir = -1; // 既定は回の降順（新しい回が上）
+
+        function cmpText(a, b) {
+            return (a || '').localeCompare(b || '', 'ja', { sensitivity: 'base' });
+        }
+
+        function compare(a, b) {
+            let v = 0;
+            if (key === 'event') {
+                v = cmpText(a.dataset.base, b.dataset.base);
+                if (v === 0) v = cmpText(a.dataset.cat, b.dataset.cat);
+            } else if (key.charAt(0) === 'r') {
+                const na = a.dataset[key] || '-';
+                const nb = b.dataset[key] || '-';
+                // 記録なし（-）は昇順でも降順でも最後に置く
+                if (na === '-' && nb !== '-') return 1;
+                if (nb === '-' && na !== '-') return -1;
+                v = cmpText(na, nb);
+            }
+            if (v === 0) v = Number(a.dataset.no) - Number(b.dataset.no);
+            return v * dir;
+        }
+
+        function apply() {
+            rows.slice().sort(compare).forEach(function (r) { tbody.appendChild(r); });
+
+            table.querySelectorAll('.sort-btn').forEach(function (btn) {
+                const on = btn.dataset.sort === key;
+                const th = btn.closest('th');
+                if (th) th.setAttribute('aria-sort', on ? (dir === 1 ? 'ascending' : 'descending') : 'none');
+                btn.classList.toggle('is-active', on);
+                btn.querySelector('.sort-ind').textContent = on && dir === 1 ? '▲' : '▼';
+            });
+        }
+
+        table.querySelectorAll('.sort-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                const k = btn.dataset.sort;
+                if (k === key) { dir = -dir; } else { key = k; dir = k === 'no' ? -1 : 1; }
+                apply();
+            });
+        });
+
+        apply();
+    }
+
+    initCupSort();
+    document.addEventListener('astro:page-load', initCupSort);
+</script>
+
+<style>
+    /* 列が多いので、狭い画面では横スクロールさせる */
+    .table-wrap {
+        overflow-x: auto;
+        margin: 0 0 1rem;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .table-wrap table {
+        width: 100%;
+        min-width: 1240px;
+        background: #ffffff;
+        color: #1e1e2e;
+    }
+
+    /* 本文は 600px 幅なので、画面に余裕があるときだけ表をはみ出させて
+       横スクロールなしで全列を見せる */
+    @media (min-width: 1280px) {
+        .table-wrap {
+            width: 1240px;
+            margin-left: calc((600px - 1240px) / 2);
+        }
+    }
+
+    .table-wrap th {
+        background: #efeff7;
+    }
+
+    .table-wrap .nw {
+        white-space: nowrap;
+    }
+
+    .sort-hint {
+        font-size: 0.9rem;
+        opacity: 0.8;
+    }
+
+    .event-cell { min-width: 9.5em; }
+    .cat-cell { min-width: 7.5em; }
+    .note-cell { min-width: 10.5em; }
+
+    .rank-cell {
+        min-width: 7em;
+        vertical-align: top;
+    }
+
+    .rank-cell__name {
+        display: block;
+    }
+
+    .rank-cell__score {
+        display: block;
+        margin-top: 0.2em;
+        font-size: 0.85em;
+        opacity: 0.7;
+    }
+
+    .rank-cell__empty {
+        opacity: 0.45;
+    }
+
+    .note-cell {
+        font-size: 0.85em;
+        opacity: 0.8;
+        vertical-align: top;
+    }
+
+    /* 並べ替えボタン（見出しの中）。押せる列には常に三角を出す */
+    .sort-btn {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        padding: 0;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3em;
+        white-space: nowrap;
+    }
+
+    .sort-btn:hover,
+    .sort-btn:focus-visible {
+        color: var(--accent-color);
+    }
+
+    .sort-btn.is-active {
+        font-weight: bold;
+        color: var(--accent-color);
+    }
+
+    .sort-ind {
+        font-size: 0.8em;
+        opacity: 0.35;
+    }
+
+    .sort-btn:hover .sort-ind,
+    .sort-btn.is-active .sort-ind {
+        opacity: 1;
+    }
+</style>

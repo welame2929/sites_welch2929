@@ -127,6 +127,32 @@
 
   select option { background: var(--surface2); }
 
+  textarea.export-out {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text-dim);
+    padding: 8px 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    width: 100%;
+    min-height: 64px;
+    resize: vertical;
+    outline: none;
+    white-space: pre;
+    overflow-wrap: normal;
+    overflow-x: auto;
+  }
+
+  textarea.export-out:focus { border-color: var(--accent); }
+
+  .export-hint {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+
   .btn {
     padding: 8px 18px;
     border: none;
@@ -408,14 +434,34 @@
     </div>
   </div>
 
-  <!-- Unit setting (always visible) -->
+  <!-- Unit / sort order (always visible) -->
   <div style="border-top: 1px solid var(--border); padding-top: 12px; margin-top: 4px;">
     <div class="controls-row">
       <div class="field-group" style="max-width:240px">
         <label>単位（全行共通）</label>
         <input type="text" id="unitLabel" placeholder="例: pt / 秒 / km" maxlength="20" oninput="render()">
       </div>
+      <div class="field-group" style="max-width:260px">
+        <label>並び順</label>
+        <select id="sortOrder" onchange="render()">
+          <option value="desc">大きいほど上位（pt・wpm・文字）</option>
+          <option value="asc">小さいほど上位（タイプウェル等の秒）</option>
+        </select>
+      </div>
     </div>
+  </div>
+
+  <!-- Export -->
+  <div style="border-top: 1px solid var(--border); padding-top: 12px; margin-top: 4px;">
+    <div class="controls-row">
+      <button class="btn btn-secondary" onclick="exportResult('tsv')">上位5名をコピー（Excel 用 TSV）</button>
+      <button class="btn btn-secondary" onclick="exportResult('json')">上位5名をコピー（サイト用）</button>
+    </div>
+    <textarea class="export-out" id="exportOut" readonly placeholder="ボタンを押すと、ここに出力が入ると同時にクリップボードへコピーされる。"></textarea>
+    <p class="export-hint">
+      TSV は歴代ランカー表の「1位」列（D 列）に貼る。サイト用は welame-cup.astro の results 配列の先頭に貼る。<br>
+      回・日付・種目・備考は自由記述なので空欄のまま出力する。
+    </p>
   </div>
 </div>
 
@@ -532,8 +578,8 @@
     const thUnit = document.getElementById('thUnit');
     thUnit.textContent = unit ? '単位' : '';
 
-    // Sort descending by score
-    const sorted = [...players].sort((a, b) => b.score - a.score);
+    // 並び順の設定にしたがって順位を付ける
+    const sorted = sortedPlayers();
 
     countEl.textContent = players.length;
 
@@ -579,6 +625,82 @@
       }
 
       tbody.appendChild(tr);
+    }
+  }
+
+  // ── Sorting ──
+  function sortedPlayers() {
+    const asc = document.getElementById('sortOrder').value === 'asc';
+    return [...players].sort((a, b) => (asc ? a.score - b.score : b.score - a.score));
+  }
+
+  // ── Export top 5 ──
+  function exportResult(format) {
+    if (players.length === 0) { toast('まだ誰も登録されていない'); return; }
+    const unit = document.getElementById('unitLabel').value.trim();
+    const top = sortedPlayers().slice(0, 5);
+    const text = format === 'tsv' ? buildTsv(top, unit) : buildJson(top, unit);
+
+    document.getElementById('exportOut').value = text;
+    copyText(text, format === 'tsv' ? 'TSV をコピーした' : 'サイト用の 1 件をコピーした');
+  }
+
+  // Excel の歴代ランカー表の D 列（1位）から N 列（単位）まで
+  function buildTsv(top, unit) {
+    const cells = [];
+    for (let i = 0; i < 5; i++) {
+      const p = top[i];
+      cells.push(p ? p.name : '-', p ? String(p.score) : '-');
+    }
+    cells.push(unit);
+    return cells.join('\t');
+  }
+
+  // welame-cup.astro の results 配列に足す 1 件（既存の書式に合わせる）
+  function buildJson(top, unit) {
+    const q = (v) => JSON.stringify(String(v));
+    const ranks = [];
+    for (let i = 0; i < 5; i++) {
+      const p = top[i];
+      ranks.push([
+        '                {',
+        '                    "name": ' + q(p ? p.name : '-') + ',',
+        '                    "score": ' + q(p ? p.score : '-'),
+        '                }',
+      ].join('\n'));
+    }
+    return [
+      '        {',
+      '            "no": 0,',
+      '            "date": "",',
+      '            "event": "",',
+      '            "ranks": [',
+      ranks.join(',\n'),
+      '            ],',
+      '            "unit": ' + q(unit) + ',',
+      '            "note": ""',
+      '        },',
+    ].join('\n');
+  }
+
+  function copyText(text, okMsg) {
+    const out = document.getElementById('exportOut');
+    const selectAll = () => { out.focus(); out.select(); out.setSelectionRange(0, text.length); };
+
+    // クリップボード API が使えない環境向けの保険
+    const legacy = () => {
+      selectAll();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      if (ok) { toast(okMsg); return; }
+      selectAll();
+      toast('コピーできなかった。下の枠を Ctrl+C でコピーしてください');
+    };
+
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(() => toast(okMsg)).catch(legacy);
+    } else {
+      legacy();
     }
   }
 
