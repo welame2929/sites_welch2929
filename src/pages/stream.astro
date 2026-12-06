@@ -1,0 +1,348 @@
+---
+import Layout from '../layouts/Layout.astro';
+const pageTitle = "配信と視聴者参加企画";
+const description = "うぇるあめ（welch2929）のYouTube配信でやっている視聴者参加型企画の案内。Typing Tubeレート戦、うぇるあめ杯、実用タイピング練習会の参加方法・ルール・必要なものをまとめています。";
+
+const events = [
+    {
+        name: "e-typing 腕試し R/K",
+        note: "ローマ字・かなどちらでも参加可。かなのスコアは 1.5 倍で計算",
+        linkLabel: "e-typing",
+        linkUrl: "https://www.e-typing.ne.jp/member/",
+    },
+    {
+        name: "e-typing 英語腕試し",
+        note: "",
+        linkLabel: "e-typing",
+        linkUrl: "https://www.e-typing.ne.jp/member/",
+    },
+    {
+        name: "e-typing 長文",
+        note: "ローマ字・かなどちらでも参加可。かなのスコアは 1.5 倍で計算",
+        linkLabel: "e-typing",
+        linkUrl: "https://www.e-typing.ne.jp/member/",
+    },
+    {
+        name: "タイピング速度測定",
+        note: "ローマ字・かなどちらでも参加可。リザルトは文字数を報告",
+        linkLabel: "taisoku.com",
+        linkUrl: "https://taisoku.com",
+    },
+    {
+        name: "Weather Typing シングル",
+        note: "ローマ字・かなどちらでも参加可。ゲーム内 pt を報告",
+        linkLabel: "Denasu System",
+        linkUrl: "https://denasu.com/software/weathertyping.html",
+    },
+    {
+        name: "タイプウェル国語 R/K",
+        note: "種目は再抽選で決定",
+        linkLabel: "タイパーWiki",
+        linkUrl: "https://w.atwiki.jp/typer/pages/51.html",
+    },
+    {
+        name: "タイプウェル英語",
+        note: "種目は再抽選で決定",
+        linkLabel: "タイパーWiki",
+        linkUrl: "https://w.atwiki.jp/typer/pages/51.html",
+    },
+    {
+        name: "タイプウェルオリジナル",
+        note: "種目は再抽選で決定",
+        linkLabel: "タイパーWiki",
+        linkUrl: "https://w.atwiki.jp/typer/pages/51.html",
+    },
+    {
+        name: "TypeRacer 英語",
+        note: "オンラインレースで出した wpm を報告",
+        linkLabel: "TypeRacer",
+        linkUrl: "https://play.typeracer.com/",
+    },
+    {
+        name: "Monkeytype",
+        note: "English 15s, 60s から再抽選",
+        linkLabel: "Monkeytype",
+        linkUrl: "https://monkeytype.com",
+    },
+    {
+        name: "実タイ",
+        note: "今月のお題",
+        linkLabel: "実用タイピング",
+        linkUrl: "https://sanarome-typing.com/kanji-henkan-typing/",
+    },
+    {
+        name: "打鍵トレーナー",
+        note: "ローマ字・かなどちらでも参加可。かなは uaaaaaaaa 氏作成のサイトを使用し、スコアは 1.5 倍で計算。種目はさくさく・限界・高速から再抽選",
+        linkLabel: "打鍵トレーナー",
+        linkUrl: "http://typing.tsurizamurai.com",
+    },
+];
+---
+<Layout pageTitle={pageTitle} description={description}>
+    <h1>配信と視聴者参加企画</h1>
+    <p>
+        うぇるあめ（welch2929）の YouTube 配信と、そこでやっている視聴者参加型の企画をまとめたページです。<br>
+        次の配信の日程は<a href="/">トップページ</a>の「直近配信予定」をご覧ください。
+    </p>
+
+    <h2>毎週のながれ</h2>
+    <div class="table-wrap table-wrap--week">
+        <table>
+            <thead>
+                <tr>
+                    <th>曜日・時刻</th>
+                    <th>企画</th>
+                    <th>参加</th>
+                    <th>必要なもの</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>土 <span class="nw">17:00〜19:00</span></td>
+                    <td>Typing Tube レート戦</td>
+                    <td>できる</td>
+                    <td>Typing Tube のアカウント</td>
+                </tr>
+                <tr>
+                    <td>土 <span class="nw">19:00〜20:10</span></td>
+                    <td>タイピングニュース雑談・新作試遊</td>
+                    <td>見るだけ</td>
+                    <td>なし</td>
+                </tr>
+                <tr>
+                    <td>土 <span class="nw">20:10〜20:45</span></td>
+                    <td>うぇるあめ杯（30 分のスコアアタック）</td>
+                    <td>できる</td>
+                    <td>種目によって異なる（下記）</td>
+                </tr>
+                <tr>
+                    <td>日 <span class="nw">14:00〜16:00</span>（枠は 13 時ごろ開始）</td>
+                    <td>実用タイピング練習会</td>
+                    <td>できる</td>
+                    <td>パソコンとキーボード</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <p>
+        時刻は毎週同じです。イレギュラーなことがなければ動きません。ただし放送開始が遅れることや、うぇるあめ杯が他大会と重なって時間を調整することはあります。
+    </p>
+
+    <h2>はじめての方へ</h2>
+    <p>
+        どれも事前の申し込みはいりません。コメント欄で名乗らずに見ているだけでもかまいません。<br>
+        3 つのうち、いちばん入りやすいのは日曜の練習会です。腕前は問いません。
+    </p>
+
+    <h2>実用タイピング練習会（日曜 14:00〜 約 2 時間）</h2>
+    <p>
+        漢字変換を含む「実用」の文章入力を、みんなで練習する会です。<br>
+        <a href="https://worpro-server-production.up.railway.app/">JIKAGAMI</a>（字鏡）という練習ツールのマルチプレイ機能を使います。
+    </p>
+    <p>
+        課題文は毎週 3 本、その週のために書き下ろしたものを用意します。採点ルールは本ごとに変えています。
+    </p>
+    <div class="table-wrap table-wrap--score">
+        <table>
+            <thead>
+                <tr>
+                    <th></th>
+                    <th>採点ルール</th>
+                    <th>時間</th>
+                    <th>得点</th>
+                    <th>失格</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <th scope="row">1 本目・3 本目</th>
+                    <td>ワープロ大会ルール</td>
+                    <td>10 分</td>
+                    <td>総字数 − ミス数 × 10</td>
+                    <td>30 ミス以上</td>
+                </tr>
+                <tr>
+                    <th scope="row">2 本目</th>
+                    <td>毎日パソコン入力コンクールルール</td>
+                    <td>5 分</td>
+                    <td>総字数 − ミス数（3 ミス以内なら特別点あり）</td>
+                    <td>9 ミス以上</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <p>細かいところは配信で口頭で説明します。</p>
+
+    <h3>必要なもの</h3>
+    <ul>
+        <li><strong>パソコンとキーボード。</strong> JIKAGAMI は「キーボードでの入力と横長の画面を前提」にしているため、スマートフォンやタブレットでは参加できません。</li>
+        <li>日本語入力（IME）。ふだん使っているもので大丈夫です。設定を変える必要はありません。</li>
+        <li>アカウントの登録、事前の申し込みはいりません。</li>
+    </ul>
+
+    <h3>参加のしかた</h3>
+    <ol>
+        <li>各回のはじめに、YouTube のコメント欄で<strong>入室 ID と開始時間</strong>をお知らせします（例：「入室ID：AHQW7　開始時間：14:12」）。続けて、その回の採点ルールの説明を流します。</li>
+        <li><a href="https://worpro-server-production.up.railway.app/">JIKAGAMI</a> を開きます。</li>
+        <li>「<strong>マルチプレイ</strong>」を押します。</li>
+        <li>「<strong>ハンドルネーム</strong>」を入れます。配信のコメントで使っている名前にしておくと、順位表で見つけやすくなります。</li>
+        <li>「<strong>使用するIME方式</strong>」を選びます。「通常」「変換学習・辞書登録なし」「短縮辞書登録あり」「漢字直接入力」から選べます。これは参考情報で、採点には影響しません。分からなければ「通常」でかまいません。</li>
+        <li>「<strong>ルームに入る</strong>」を押し、お知らせした入室 ID を入れて「入室する」を押します。</li>
+        <li>ロビーに入ったら「<strong>スタンバイする</strong>」を押して待ちます。団体戦のときは、先に「チームを選択」でチームを選んでください。「チームなし」のままだとチーム合計に点が入りません。</li>
+        <li>開始時間になったら配信で 10 カウントダウンをして、こちら（ホスト）が開始ボタンを押します。終わると順位表が出ます。結果は X でシェアできます。</li>
+    </ol>
+
+    <h3>途中から・途中まで</h3>
+    <p>
+        課題文は 3 本あり、1 本ごとに区切ります。遅れて来た方は次の本から入れます。<br>
+        途中で抜けるのも自由です。ことわりはいりません。
+    </p>
+
+    <h3>試してから来たいとき</h3>
+    <p>
+        同じツールの「<strong>ソロプレイ</strong>」で、ひとりで同じ採点を試せます。過去の課題文は、JIKAGAMI の上のほうにある「課題文txt一覧」から選べます。採点の細かい決まりは、「ルール説明」と「Q&amp;A」にまとまっています。
+    </p>
+
+    <h2>うぇるあめ杯（土曜 20:10〜20:45）</h2>
+    <p>
+        土曜の配信の締めにやっている、視聴者参加型のタイピング大会です。<br>
+        2026 年 12 月 5 日で第 76 回を迎えました。
+    </p>
+    <p>
+        対人戦ではなく、<strong>全員で同じ種目のスコアを 30 分間詰める</strong>という形式です。他の大会とは少し変わった形で、いろいろな種目に対応できるオールラウンダー性、短時間で記録を揃える安定力、そして一歩抜きんでるための爆発力が試されます。一発勝負ではないので気楽に腕試しができます。
+    </p>
+
+    <h3>ルール</h3>
+    <ul>
+        <li>20:10 ごろに<strong>配信上でルーレットを回して種目を決めます</strong>。競技時間は 20:15〜20:45 の 30 分です。</li>
+        <li>競技時間中に出した<strong>最高点</strong>を競います。何回でも挑戦できます。</li>
+        <li>ベストスコアが更新されるたびに、何度でもコメントして大丈夫です。終了時点の最終スコアで順位を付けます。</li>
+    </ul>
+
+    <h3>参加のしかた</h3>
+    <ol>
+        <li>20:10 ごろのルーレットで種目が決まるのを待ちます。種目は当日まで分かりません。</li>
+        <li>決まった種目を自分で開いて、スコアアタックをします。</li>
+        <li>出たスコアを、<strong>YouTube のコメント欄に書き込みます</strong>。集計はこちらで行い、配信画面に反映します。</li>
+        <li>YouTube のアカウントがなくても、配信と同時に開いている cytube のコメント欄から参加できます。URL は配信で案内します。</li>
+    </ol>
+
+    <h3>種目一覧（ルーレットに入っているもの）</h3>
+    <ul class="event-list">
+        {events.map((event) => (
+            <li class="event-card">
+                <p class="event-card__name">{event.name}</p>
+                {event.note && <p class="event-card__note">{event.note}</p>}
+                <p class="event-card__link"><a href={event.linkUrl}>{event.linkLabel}</a></p>
+            </li>
+        ))}
+    </ul>
+
+    <h3>先に用意しておくとよいもの</h3>
+    <p>
+        種目はルーレットで決まるため、当日になってから慌てないよう、次の 2 つは先に済ませておくと安心です。
+    </p>
+    <ul>
+        <li><strong>e-typing のアカウント。</strong> 腕試し・英語腕試し・長文はログインが必要です。</li>
+        <li><strong>Weather Typing とタイプウェルのダウンロード。</strong> この 2 つはパソコンにインストールして使うソフトです。</li>
+    </ul>
+    <p>これ以外の種目は、ブラウザで開くだけで遊べます。</p>
+
+    <h2>Typing Tube レート戦（土曜 17:00〜19:00）</h2>
+    <p>
+        Typing Tube の対戦モードで、こちらが部屋を開いて視聴者の方と対戦します。その様子を配信で流しています。人数の上限はありません。
+    </p>
+    <ul>
+        <li><strong>必要なもの</strong>：Typing Tube のアカウント。</li>
+        <li><strong>入りかた</strong>：アカウントがあれば、Typing Tube のロビーから部屋を選んで入室するだけです。</li>
+        <li><strong>譜面</strong>：すべてこちらで選びます。前半の 1 時間は新着譜面、後半の 1 時間はランダムセレクト譜面です。</li>
+        <li><strong>腕前</strong>：問いません。</li>
+    </ul>
+    <p>
+        後半のランダムセレクトには、こちらで作った<a href="/typing_tube/">Typing Tube ランダムセレクトツール</a>を使っています。難易度とジャンルを指定して、難関譜面からランダムに選べるツールです。
+    </p>
+
+    <h2>見るだけの枠</h2>
+    <p>
+        土曜 19 時ごろからの「タイピングニュース雑談」と新作試遊は、参加するものではありません。その週のタイピング関連の話題を扱ったり、出たばかりのタイピングゲームを触ったりしています。コメントはいつでも歓迎です。
+    </p>
+
+    <h2>結果の扱い</h2>
+    <ul>
+        <li>うぇるあめ杯と実用タイピング練習会の結果は、X で共有することがあります。</li>
+        <li>うぇるあめ杯は、各回の<strong>上位 5 名を歴代ランカー表に記録</strong>しています。</li>
+    </ul>
+
+    <h2>リンク</h2>
+    <ul>
+        <li><a href="https://www.youtube.com/@welch2929">YouTube チャンネル</a></li>
+        <li><a href="https://worpro-server-production.up.railway.app/">JIKAGAMI（字鏡）</a></li>
+        <li><a href="/typing_tube/">Typing Tube ランダムセレクトツール</a></li>
+        <li><a href="https://welame.hatenadiary.com/">ブログ（うぇるたいぷろぐ）</a></li>
+        <li><a href="/profile/">プロフィール</a></li>
+    </ul>
+</Layout>
+
+<style>
+    /* 狭い画面では表を横スクロールさせる（セル内で文字が縦積みになるのを防ぐ） */
+    .table-wrap {
+        overflow-x: auto;
+        margin: 0 0 1rem;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* 画面幅いっぱいまでは広げる。狭い画面ではこの幅を保ったまま横スクロールする */
+    .table-wrap table {
+        width: 100%;
+    }
+
+    .table-wrap--week table {
+        min-width: 430px;
+    }
+
+    .table-wrap--score table {
+        min-width: 520px;
+    }
+
+    /* 時刻・分数は途中で折り返させない。セル全体を nowrap にすると
+       1 列目だけが広がって他の列がつぶれるので、時刻だけを包む */
+    .table-wrap .nw,
+    .table-wrap th[scope="row"],
+    .table-wrap--week td:nth-child(3),
+    .table-wrap--score td:nth-child(3),
+    .table-wrap--score td:nth-child(5) {
+        white-space: nowrap;
+    }
+
+    /* 種目一覧は備考が長いので、表ではなくカードで並べる */
+    .event-list {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 1.2rem;
+    }
+
+    .event-card {
+        border: 2px solid rgb(183, 112, 215);
+        border-radius: 6px;
+        padding: 0.6em 0.9em;
+        margin-bottom: 0.6rem;
+    }
+
+    .event-card p {
+        margin: 0;
+    }
+
+    .event-card__name {
+        font-weight: bold;
+    }
+
+    .event-card__note,
+    .event-card__link {
+        font-size: 0.9rem;
+        margin-top: 0.25em !important;
+    }
+
+    :global(.light) .event-card {
+        border-color: rgb(35, 0, 51);
+    }
+</style>
