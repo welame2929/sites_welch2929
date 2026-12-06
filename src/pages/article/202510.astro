@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import ShareButton from '../../components/ShareButton.astro';
 const pageTitle = "日記remix 2025年10月編";
 ---
 <Layout pageTitle={pageTitle}>
@@ -231,6 +232,6 @@ const pageTitle = "日記remix 2025年10月編";
     <p>10/30：自分が雲好きであることは、この日記の習慣を通してはじめて知った。「私がイメージする私」と「実際の行動の次元での私」には相違がある。したがって、行動としては何かを好きでいながら、意識としてはよくあるもののひとつにしか思っていない、ということがありうる。
 これは信仰についてもいえて、意識としては神など何も思っておらず価値観の基準にもしていないが、行動を取り出すと毎年神社に参拝して手を合わせ、真剣に願い事をしている、ということもありうる。</p>
 
-    <a href="https://twitter.com/share?ref_src=twsrc%5Etfw" class="twitter-share-button" data-text="日記remix 2025年10月編 - welame&#39;s page" data-show-count="false">Tweet</a><script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+    <ShareButton text={"日記remix 2025年10月編 - welame's page"} />
 </Layout>
 

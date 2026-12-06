@@ -1,14 +1,13 @@
 ---
-const description = "404";
-import '../styles/global.css';
+import Layout from '../layouts/Layout.astro';
+const pageTitle = "404 - welame's page";
 ---
-<layout>
+<Layout pageTitle={pageTitle}>
     <div class="lost">
-        <h1 class="lost__header">{ description }</h1>
+        <h1 class="lost__header">404</h1>
         <p class="lost__body">It seems like you've wandered into the wrong forest!</p>
         <p>
             <a class="lost__link" href="/">Return Home</a>
         </p>
     </div>
-</layout>
-
+</Layout>

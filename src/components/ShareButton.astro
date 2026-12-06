@@ -1,0 +1,23 @@
+---
+interface Props {
+    text?: string;
+}
+const { text = '' } = Astro.props;
+const href = `https://x.com/intent/post?text=${encodeURIComponent(text)}`;
+---
+<a class="share-x" href={href} data-share-x target="_blank" rel="noopener noreferrer">
+    <svg class="share-x__icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false">
+        <path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+    </svg><span>ポスト</span>
+</a>
+<script>
+    function setShareUrl() {
+        document.querySelectorAll('a[data-share-x]').forEach((a) => {
+            const target = new URL(a.href);
+            target.searchParams.set('url', location.origin + location.pathname);
+            a.href = target.toString();
+        });
+    }
+    setShareUrl();
+    document.addEventListener('astro:page-load', setShareUrl);
+</script>

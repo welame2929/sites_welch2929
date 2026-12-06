@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import ShareButton from '../../components/ShareButton.astro';
 const pageTitle = "日記remix 2025年9月編";
 ---
 <Layout pageTitle={pageTitle}>
@@ -145,6 +146,6 @@ const pageTitle = "日記remix 2025年9月編";
     <p>9/22：先日行われていた世界陸上で、女子走り高跳び部門にウクライナからヤロスラワ・マフチフ選手が出場していた。長身から繰り出されるしなやかな跳躍もさることながら、競技の合間に寝袋にもぐり、目をつぶって横になる独特のルーティンも話題になった選手であった。<br>
 優勝をかけたプレッシャーのなか、喧噪きわまる国立競技場で堂々と寝そべる姿。それは勿論、調子を整えるために自分なりに模索して見つけた最善の策なのであろう。実際に眠りに落ちているとは限らないとしても、これほどまでに「睡眠の力」を雄弁に語る光景はそうそうない。万年睡眠不足の自分はテレビの前で変に反省してしまった。</p>
 
-    <a href="https://twitter.com/share?ref_src=twsrc%5Etfw" class="twitter-share-button" data-text="日記remix 2025年9月編 - welame&#39;s page" data-show-count="false">Tweet</a><script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+    <ShareButton text={"日記remix 2025年9月編 - welame's page"} />
 </Layout>
 

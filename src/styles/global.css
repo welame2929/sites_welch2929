@@ -112,8 +112,41 @@ iframe.mastodon-embed {
     margin: auto;
 }
 
-.twitter-share-button {
-    margin-top: 1rem;
+/* Share (X) button */
+.share-x {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    margin-top: 1.5rem;
+    padding: 0.45em 1.1em;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    font-family: var(--body);
+    font-size: 0.9rem;
+    line-height: 1;
+    color: var(--text);
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.share-x:hover,
+.share-x:focus-visible {
+    background-color: var(--text);
+    color: var(--background);
+}
+
+.share-x__icon {
+    flex: none;
+}
+
+.light .share-x {
+    color: var(--text-light);
+}
+
+.light .share-x:hover,
+.light .share-x:focus-visible {
+    background-color: var(--text-light);
+    color: var(--background-light);
 }
 
 /* Navigation Bar */
