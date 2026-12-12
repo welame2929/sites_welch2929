@@ -2345,17 +2345,27 @@ const results = [
 
 <script>
     function initCupSort() {
-        const table = document.getElementById('cupTable');
+        const table = /** @type {HTMLTableElement | null} */ (document.getElementById('cupTable'));
         if (!table) return;
         const tbody = table.tBodies[0];
-        const rows = Array.prototype.slice.call(tbody.rows);
+        if (!tbody) return;
+        const rows = Array.from(tbody.rows);
+        const buttons = /** @type {NodeListOf<HTMLElement>} */ (table.querySelectorAll('.sort-btn'));
         let key = 'no';
         let dir = -1; // 既定は回の降順（新しい回が上）
 
+        /**
+         * @param {string | undefined} a
+         * @param {string | undefined} b
+         */
         function cmpText(a, b) {
             return (a || '').localeCompare(b || '', 'ja', { sensitivity: 'base' });
         }
 
+        /**
+         * @param {HTMLTableRowElement} a
+         * @param {HTMLTableRowElement} b
+         */
         function compare(a, b) {
             let v = 0;
             if (key === 'event') {
@@ -2376,18 +2386,20 @@ const results = [
         function apply() {
             rows.slice().sort(compare).forEach(function (r) { tbody.appendChild(r); });
 
-            table.querySelectorAll('.sort-btn').forEach(function (btn) {
+            buttons.forEach(function (btn) {
                 const on = btn.dataset.sort === key;
                 const th = btn.closest('th');
                 if (th) th.setAttribute('aria-sort', on ? (dir === 1 ? 'ascending' : 'descending') : 'none');
                 btn.classList.toggle('is-active', on);
-                btn.querySelector('.sort-ind').textContent = on && dir === 1 ? '▲' : '▼';
+                const ind = btn.querySelector('.sort-ind');
+                if (ind) ind.textContent = on && dir === 1 ? '▲' : '▼';
             });
         }
 
-        table.querySelectorAll('.sort-btn').forEach(function (btn) {
+        buttons.forEach(function (btn) {
             btn.addEventListener('click', function () {
                 const k = btn.dataset.sort;
+                if (!k) return;
                 if (k === key) { dir = -dir; } else { key = k; dir = k === 'no' ? -1 : 1; }
                 apply();
             });
