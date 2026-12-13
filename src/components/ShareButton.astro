@@ -12,7 +12,8 @@ const href = `https://x.com/intent/post?text=${encodeURIComponent(text)}`;
 </a>
 <script>
     function setShareUrl() {
-        document.querySelectorAll('a[data-share-x]').forEach((a) => {
+        const links = /** @type {NodeListOf<HTMLAnchorElement>} */ (document.querySelectorAll('a[data-share-x]'));
+        links.forEach((a) => {
             const target = new URL(a.href);
             target.searchParams.set('url', location.origin + location.pathname);
             a.href = target.toString();
