@@ -37,6 +37,11 @@ npm run preview  # ビルド結果を確認
 
 Node 21 / npm 10 で動作を確認している。
 
+`.claude/launch.json` はリポジトリに入れてある。Claude Code のブラウザペインから
+`milky-way-dev`（`npm run dev`、ポート 4321）を起動するための設定で、
+ビルドにも公開サイトにも影響しない。機械ごとの設定は `.claude/settings.local.json` にあり、
+こちらは `.gitignore` で除外している。
+
 ### デプロイ
 
 Netlify。`netlify.toml` のとおり `npm ci && npm run build` が走り、`dist` が公開される。
