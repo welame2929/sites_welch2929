@@ -150,6 +150,11 @@ iframe.mastodon-embed {
 }
 
 /* Navigation Bar */
+/* ゲーム用の素の header ルールに頼っていた余白を、サイト共通のものとして明示する。 */
+header {
+    margin-bottom: 20px;
+}
+
 .navbar {
     display: grid;
     /* タイトルは必要な幅だけ取り、残りをメニューに渡す（項目が増えても折り返さない） */
@@ -515,7 +520,9 @@ html.light {
     }
 }
 
-/* for game */
+/* タイピングゲーム（/typinggame/）専用。
+   以前は header と button を素のセレクタで書いていたため、サイト共通のヘッダーと
+   テーマ切り替えボタンにも効いてしまっていた。.container-game の中だけに閉じる。 */
 .container-game {
     width: 80%;
     max-width: 800px;
@@ -525,17 +532,17 @@ html.light {
     border-radius: 10px;
 }
 
-header {
+.container-game header {
     text-align: center;
     margin-bottom: 20px;
 }
 
-.game-info, .result-display {
+.container-game .game-info, .container-game .result-display {
     margin-bottom: 20px;
     text-align: center;
 }
 
-.word-display, .log-display {
+.container-game .word-display, .container-game .log-display {
     border: 2px solid #ccc;
     border-radius: 5px;
     padding: 10px;
@@ -543,11 +550,11 @@ header {
     background-color: #f9f9f9;
 }
 
-.controls {
+.container-game .controls {
     text-align: center;
 }
 
-button {
+.container-game button {
     background-color: #007bff;
     color: #fff;
     border: none;

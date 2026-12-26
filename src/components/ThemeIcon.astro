@@ -10,6 +10,11 @@
     #themeToggle {
         border: 0;
         background: none;
+        /* global.css の素の button ルールに頼っていた余白と文字サイズを明示する。
+           文字は出ないが、中の SVG が収まる行の高さを決めているので、
+           これが無いとボタンが 1px 縮む。クリックできる範囲の大きさを変えないため。 */
+        padding: 10px 20px;
+        font-size: 16px;
     }
 
     #themeToggle:hover {
