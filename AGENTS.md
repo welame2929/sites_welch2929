@@ -10,10 +10,12 @@
 
 ### 構成
 
-- Astro 4 の静的サイト。Tristen Tomczak 氏のテーマ Milky-Way（MIT）がもとになっている。
+- Astro 7 の静的サイト。Tristen Tomczak 氏のテーマ Milky-Way（MIT）がもとになっている。
 - 公開 URL は https://welame.netlify.app/ 。
 - 日本語のサイト（`<html lang="ja">`）。ダークが既定で、`html` の `light` クラスで明暗を切り替える。配色は `global.css` の CSS 変数で持つ。
-- `ViewTransitions` を使っている。ページ遷移はクライアント側で行われるので、ページ内で動く JS は `astro:page-load` も購読しないと遷移後に動かない。
+- `astro.config.mjs` で `compressHTML: true` を明示している。Astro 7 の既定（`'jsx'`）だと、
+  改行をはさんだインライン要素の間の空白が消えてしまうため。
+- `ClientRouter`（Astro 4 までの `ViewTransitions`）を使っている。ページ遷移はクライアント側で行われるので、ページ内で動く JS は `astro:page-load` も購読しないと遷移後に動かない。
 
 ### 主なディレクトリ
 
@@ -35,7 +37,7 @@ npm run build    # dist/ に出力
 npm run preview  # ビルド結果を確認
 ```
 
-Node 21 / npm 10 で動作を確認している。
+Node 26 で動作を確認している。Astro 7 は Node 22.23.4 以上が必要で、奇数系（21 など）では動かない。
 
 `.claude/launch.json` はリポジトリに入れてある。Claude Code のブラウザペインから
 `milky-way-dev`（`npm run dev`、ポート 4321）を起動するための設定で、
@@ -82,7 +84,7 @@ Netlify。`netlify.toml` のとおり `npm ci && npm run build` が走り、`dis
 
 `Layout.astro` が description・OGP・canonical を出力する。ページ側で `description` を渡さない場合はページタイトルから自動で作られる。
 `sitemap-index.xml` は `@astrojs/sitemap` が、`robots.txt` は `src/pages/robots.txt.ts` が生成する。
-`@astrojs/sitemap` は Astro 4 と合う 3.1.6 に固定してある。Astro を上げるときは一緒に上げる。
+`@astrojs/sitemap` は 3.7.8。Astro を上げるときは一緒に上げる。
 
 ## 返答と記録
 

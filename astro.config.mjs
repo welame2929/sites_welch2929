@@ -11,4 +11,8 @@ const site = process.env.URL || process.env.DEPLOY_PRIME_URL || 'http://localhos
 export default defineConfig({
     site,
     integrations: [sitemap()],
+
+    // Astro 7 の既定は 'jsx' で、改行をはさんだインライン要素の間の空白が消える。
+    // 記事は素の HTML で書いているので、Astro 6 までと同じ挙動にしておく。
+    compressHTML: true,
 });
