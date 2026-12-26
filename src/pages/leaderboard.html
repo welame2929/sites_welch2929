@@ -451,7 +451,8 @@
     <textarea class="export-out" id="exportOut" readonly placeholder="ボタンを押すと、ここに出力が入ると同時にクリップボードへコピーされる。"></textarea>
     <p class="export-hint">
       welame-cup.astro の results 配列の先頭に貼る。単位と並び順は下の設定にしたがう。<br>
-      回・日付・種目・備考は自由記述なので空欄のまま出力する。
+      回（no）・日付（date）・種目（base）・備考（note）は自由記述なので空欄で出力する。<br>
+      カテゴリ（cat）は、無い種目もあるので「-」を入れて出力する。
     </p>
   </div>
 
@@ -670,7 +671,8 @@
       '        {',
       '            "no": 0,',
       '            "date": "",',
-      '            "event": "",',
+      '            "base": "",',
+      '            "cat": "-",',
       '            "ranks": [',
       ranks.join(',\n'),
       '            ],',
