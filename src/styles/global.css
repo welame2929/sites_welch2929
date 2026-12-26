@@ -154,6 +154,10 @@ iframe.mastodon-embed {
     display: grid;
     /* タイトルは必要な幅だけ取り、残りをメニューに渡す（項目が増えても折り返さない） */
     grid-template-columns: auto 1fr;
+    /* 既定の stretch だとタイトルの箱だけが行の高さまで伸び、文字が上に寄る。
+       行の高さはテーマ切り替えボタン（グローバルな button の padding で 54px ある）が
+       決めているので、両方を中央に揃える。 */
+    align-items: center;
     margin-top: 0.8rem;
 }
 
